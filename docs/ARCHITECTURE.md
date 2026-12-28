@@ -74,7 +74,7 @@ Partner assignment is tracked separately in `deliveries`, because a partner may 
 ## 5. Folder structure
 
 ```text
-Mane_Ruchi/
+Gharse/
   docs/
   backend/
     migrations/            numbered SQL files

@@ -1,0 +1,124 @@
+# Puts the latest main branch on the live site, only when someone clicks
+# "Run workflow" on GitHub: Actions > Deploy to live site.
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   SSH_HOST  the server's IP address
+#   SSH_USER  the user to log in as (root)
+#   SSH_KEY   the private SSH key that may log in to the server
+#   SSH_PORT  optional, when SSH is not on port 22
+name: Deploy to live site
+
+on:
+  workflow_dispatch:
+
+# Never two deploys at once. A second click waits for the first to finish.
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://gharse.arthotthanaparishat.in
+  APP_DIR: /root/Gharse
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: food_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d food_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Backend tests
+        working-directory: backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: ci
+          DB_PASSWORD: ci
+          DB_NAME: food_test
+          TEST_DB_NAME: food_test
+        run: |
+          npm ci
+          npm test
+
+      - name: Frontend build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Back up, update and restart on the server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          command_timeout: 20m
+          script: |
+            set -e
+            cd "${{ env.APP_DIR }}"
+
+            echo "== Database backup"
+            mkdir -p /root/gharse-backups
+            backup="/root/gharse-backups/db-$(date +%F-%H%M).sql.gz"
+            docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip > "$backup"
+            echo "Saved $backup"
+            # Keep the 10 newest backups.
+            ls -1t /root/gharse-backups/db-*.sql.gz | tail -n +11 | xargs -r rm --
+
+            echo "== Latest code"
+            git pull --ff-only origin main
+            git log -1 --oneline
+
+            echo "== Build and restart"
+            docker compose up -d --build
+            docker image prune -f
+
+            echo "== Wait for the app"
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8095/api/v1/health > /dev/null; then
+                echo "App is up"
+                exit 0
+              fi
+              sleep 5
+            done
+            echo "The app did not come up. Recent backend log:"
+            docker compose logs backend --tail 80
+            exit 1
+
+      - name: Check the live site
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS "$SITE_URL/api/v1/health"; then echo; exit 0; fi
+            sleep 5
+          done
+          echo "$SITE_URL is not answering"
+          exit 1
