@@ -111,7 +111,6 @@ function PhoneHero() {
         <div className="flex items-center justify-between pt-2"><Logo /><div className="flex items-center"><DeliverTo /><NotificationBell /></div></div>
         <p className="mt-4 text-lg">{user ? `Namaste, ${firstName(user.fullName)} 🙏` : 'Namaste 🙏'}</p>
         <Tagline className={`mt-1 text-[clamp(2.1rem,10.4vw,2.9rem)] ${hasPhoto ? '' : 'max-w-60'}`} />
-        <p className="mt-2.5 text-lg font-medium text-wood-100"><span className="text-gold-300">100%</span> vegetarian 🌿</p>
         {/* A photo goes under the words, whole: beside them it would cover them. */}
         <MealPicture photoClass="mt-3 w-full" drawingClass={null} />
         <Link to="/browse?focus=1" viewTransition className="tap mt-4 flex h-13 items-center gap-3 rounded-2xl bg-white px-4 text-lg text-muted">
