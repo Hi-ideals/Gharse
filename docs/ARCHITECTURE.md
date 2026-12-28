@@ -1,4 +1,4 @@
-# Mane Ruchi: Architecture
+# Gharse: Architecture
 
 ## 1. System overview
 

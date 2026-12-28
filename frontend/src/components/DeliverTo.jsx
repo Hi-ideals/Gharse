@@ -17,7 +17,7 @@ export function DeliverTo({ className = '' }) {
       {/* A pill: the pin in a gold circle, where the food goes, and an arrow to change it. */}
       <button type="button" onClick={sheet.open} aria-label={pin ? `Deliver to ${pin}. Change` : 'Choose where to deliver'}
         className={`tap group inline-flex min-h-11 items-center gap-2 rounded-full bg-black/20 py-1 pl-1 pr-2 text-left ring-1 ring-white/15 transition-colors hover:bg-black/30 hover:ring-gold-400/60 ${className}`}>
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gold-400 text-wood-900 shadow-sm">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gold-400 text-white shadow-sm">
           <MapPin className="size-[1.15rem]" aria-hidden="true" />
         </span>
         <span className="leading-none">

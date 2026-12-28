@@ -27,7 +27,7 @@ function askForPayment(Razorpay, payment, description) {
       order_id: payment.razorpayOrderId,
       amount: payment.amountPaise,
       currency: payment.currency,
-      name: 'Mane Ruchi',
+      name: 'Gharse',
       description,
       image: `${window.location.origin}/icon-192.png`,
       prefill: {
@@ -35,7 +35,7 @@ function askForPayment(Razorpay, payment, description) {
         email: payment.customer.email,
         contact: `+91${payment.customer.phone}`,
       },
-      theme: { color: '#4b1b11' },
+      theme: { color: '#0f4a1c' },
       // The window closes when the food is no longer reserved.
       timeout: Math.max(30, Math.floor((new Date(payment.payBefore) - Date.now()) / 1000)),
       handler: resolve,

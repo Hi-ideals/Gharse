@@ -168,7 +168,7 @@ test('forgot password: the link sets a new password once, and logs out everywher
   await waitFor(1);
   const [message] = sentEmails;
   assert.equal(message.to, email);
-  assert.equal(message.subject, 'Reset your Mane Ruchi password');
+  assert.equal(message.subject, 'Reset your Gharse password');
   assert.match(message.text, /\/reset-password#token=[\w-]{43}/);
   assert.match(message.text, /30 minutes/);
   const token = tokenIn(message);

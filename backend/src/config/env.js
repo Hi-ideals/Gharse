@@ -45,7 +45,7 @@ const schema = z.object({
   SMTP_SECURE: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   SMTP_USER: z.string().default(''),
   SMTP_PASSWORD: z.string().default(''),
-  MAIL_FROM: z.string().default('Mane Ruchi <no-reply@localhost>'),
+  MAIL_FROM: z.string().default('Gharse <no-reply@localhost>'),
   // The address people open, for links in emails. Defaults to the first CLIENT_ORIGINS.
   APP_URL: z.string().default(''),
 }).superRefine((values, context) => {

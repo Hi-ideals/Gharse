@@ -126,7 +126,7 @@ try {
     return `${label}\n  Log in at: http://localhost:5173${page}\n  Email:     ${email}\n  Password:  ${passwords[key]}\n`;
   });
   writeFileSync(file, [
-    'Demo accounts for trying Mane Ruchi on this computer. Made by "npm run seed:demo".',
+    'Demo accounts for trying Gharse on this computer. Made by "npm run seed:demo".',
     'Running it again gives every demo account a new password.',
     '',
     ...lines,

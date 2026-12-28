@@ -64,7 +64,7 @@ function Overview({ summary }) {
     <>
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="rounded-3xl bg-wood-800 p-5 text-white shadow-card">
-          <Heading Icon={Landmark} tone="bg-gold-400 text-wood-900">Platform commission</Heading>
+          <Heading Icon={Landmark} tone="bg-gold-400 text-white">Platform commission</Heading>
           <p className="mt-3 font-display text-4xl font-bold">{formatPrice(summary.commissionPaise)}</p>
           <p className="mt-1 text-wood-100">{share}% of {formatPrice(summary.foodSalesPaise)} food sales</p>
           {summary.deductionsPaise > 0 && (

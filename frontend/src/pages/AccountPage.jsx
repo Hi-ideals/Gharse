@@ -27,7 +27,7 @@ function Profile() {
   return (
     <header className="safe-top rounded-b-4xl bg-wood-800 px-5 pb-7 text-white md:rounded-4xl">
       <div className="flex items-center gap-4 pt-7">
-        <span className="grid size-18 shrink-0 place-items-center rounded-full bg-gold-400 font-display text-4xl font-bold text-wood-900" aria-hidden="true">
+        <span className="grid size-18 shrink-0 place-items-center rounded-full bg-gold-400 font-display text-4xl font-bold text-white" aria-hidden="true">
           {user.fullName[0].toUpperCase()}
         </span>
         <div className="min-w-0">

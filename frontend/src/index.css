@@ -4,36 +4,40 @@
   --font-display: 'Baloo 2 Variable', 'Mukta', sans-serif;
   --font-sans: 'Mukta', system-ui, sans-serif;
 
-  /* All colours come from the logo. Wood and cream: the board and the page */
-  --color-wood-50: #fff9ec;
-  --color-wood-100: #f8e9cd;
-  --color-wood-200: #ebcfa3;
-  --color-wood-300: #d9ae74;
-  --color-wood-600: #8f4a26;
-  --color-wood-700: #6f2f19;
-  --color-wood-800: #4b1b11;
-  --color-wood-900: #34110a;
-  /* Gold lettering: main actions */
-  --color-gold-100: #fff0bd;
-  --color-gold-300: #ffdf57;
-  --color-gold-400: #ffcb0f;
-  --color-gold-500: #f3b000;
-  /* Clay pot: urgent or wrong */
-  --color-clay-50: #fdeee6;
-  --color-clay-500: #e2592b;
-  --color-clay-600: #b93714;
-  --color-clay-700: #962b0f;
+  /* All colours come from the Gharse logo.
+     "wood": the cream page (light steps) and the deep green of "Ghar" (dark steps): headers, selected things */
+  --color-wood-50: #fffaf0;
+  --color-wood-100: #fcefd6;
+  --color-wood-200: #f1dbb2;
+  --color-wood-300: #dfba80;
+  --color-wood-600: #1f7a2c;
+  --color-wood-700: #176224;
+  --color-wood-800: #0f4a1c;
+  --color-wood-900: #093514;
+  /* The orange of "se": buttons and highlights, with white text. 300 is the top of the letters */
+  --color-gold-100: #ffeadb;
+  --color-gold-300: #ff8d02;
+  --color-gold-400: #f25500;
+  --color-gold-500: #d94a00;
+  /* The red at the bottom of "se": urgent or wrong */
+  --color-clay-50: #fdebe7;
+  --color-clay-500: #e0260c;
+  --color-clay-600: #c01f0a;
+  --color-clay-700: #9a1a08;
+  /* Rating stars stay golden */
+  --color-star: #ffb300;
   /* Leaves: vegetarian, delivered, done */
-  --color-leaf-50: #eef7e6;
-  --color-leaf-600: #3b8a16;
-  --color-leaf-700: #2f7012;
+  --color-leaf-50: #eef8e6;
+  --color-leaf-600: #3d9a1f;
+  --color-leaf-700: #2c7f17;
 
-  --color-ink: #2c140d;
-  --color-muted: #70574b;
-  --color-line: #eddfc9;
+  /* The wooden board: text */
+  --color-ink: #2b1a0f;
+  --color-muted: #6b5646;
+  --color-line: #f0e2c8;
 
-  --shadow-card: 0 1px 2px rgb(75 27 17 / 0.06), 0 6px 20px -8px rgb(75 27 17 / 0.16);
-  --shadow-bar: 0 -1px 0 rgb(75 27 17 / 0.08), 0 -8px 24px -12px rgb(75 27 17 / 0.2);
+  --shadow-card: 0 1px 2px rgb(43 26 15 / 0.06), 0 6px 20px -8px rgb(43 26 15 / 0.16);
+  --shadow-bar: 0 -1px 0 rgb(43 26 15 / 0.08), 0 -8px 24px -12px rgb(43 26 15 / 0.2);
 }
 
 @layer base {
@@ -104,13 +108,13 @@
 }
 .sheet[open] { transform: none; }
 .sheet::backdrop {
-  background: rgb(36 12 6 / 0);
+  background: rgb(9 30 14 / 0);
   transition: background 0.28s, display 0.28s allow-discrete, overlay 0.28s allow-discrete;
 }
-.sheet[open]::backdrop { background: rgb(36 12 6 / 0.5); }
+.sheet[open]::backdrop { background: rgb(9 30 14 / 0.5); }
 @starting-style {
   .sheet[open] { transform: translateY(100%); }
-  .sheet[open]::backdrop { background: rgb(36 12 6 / 0); }
+  .sheet[open]::backdrop { background: rgb(9 30 14 / 0); }
 }
 @media (min-width: 768px) {
   .sheet {

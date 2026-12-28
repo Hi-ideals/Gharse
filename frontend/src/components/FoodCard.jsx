@@ -44,7 +44,7 @@ export function FoodCard({ listing, className = '' }) {
         <FoodPhoto image={listing.images[0]}
           className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-105" />
         <PickupBadge listing={listing} className="left-3 top-3 text-sm!" />
-        <span className="absolute bottom-3 right-3 rounded-xl bg-gold-400 px-3 py-0.5 font-display text-xl font-bold text-wood-900">
+        <span className="absolute bottom-3 right-3 rounded-xl bg-gold-400 px-3 py-0.5 font-display text-xl font-bold text-white">
           {formatPrice(listing.pricePaise)}
         </span>
       </div>

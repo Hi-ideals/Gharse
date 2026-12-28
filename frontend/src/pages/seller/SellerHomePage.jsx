@@ -24,7 +24,7 @@ function BulkBanner() {
   const { data: requests } = useQuery(sellerBulkRequestsQuery());
   const waiting = requests?.filter((request) => request.status === 'PENDING').length ?? 0;
   return (
-    <Link to="/seller/bulk" viewTransition className={`tap mt-6 flex items-center gap-3 rounded-3xl p-4 shadow-card ${waiting ? 'bg-gold-400 text-wood-900' : 'bg-white'}`}>
+    <Link to="/seller/bulk" viewTransition className={`tap mt-6 flex items-center gap-3 rounded-3xl p-4 shadow-card ${waiting ? 'bg-gold-400 text-white' : 'bg-white'}`}>
       <span className="text-3xl" aria-hidden="true">🍱</span>
       <span className="flex-1 leading-tight">
         <span className="block font-display text-lg font-bold">{waiting ? `${waiting} bulk order ${waiting === 1 ? 'request' : 'requests'} to answer` : 'Bulk orders'}</span>
@@ -101,7 +101,7 @@ export function SellerHomePage() {
               {items.map((item) => (
                 <li key={item.listingId + item.status}>
                   <Link to={`/seller/orders?status=${item.status}&listing=${item.listingId}`} viewTransition className="flex items-center gap-3 py-3">
-                    <span className="min-w-14 rounded-2xl bg-gold-400 px-2 py-1.5 text-center font-display text-2xl font-bold leading-none">{item.quantity}</span>
+                    <span className="min-w-14 rounded-2xl bg-gold-400 px-2 py-1.5 text-center font-display text-2xl font-bold leading-none text-white">{item.quantity}</span>
                     <span className="min-w-0 flex-1">
                       <span className="mb-1 line-clamp-2 text-lg font-semibold leading-tight">{item.title}</span>
                       <span className="flex items-center gap-2 text-sm text-muted">

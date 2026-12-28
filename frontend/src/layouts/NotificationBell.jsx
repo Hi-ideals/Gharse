@@ -14,7 +14,7 @@ export function NotificationBell() {
       className="tap relative grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/10">
       <Bell className="size-6" aria-hidden="true" />
       {unread > 0 && (
-        <span className="absolute right-0.5 top-0.5 min-w-5 rounded-full bg-gold-400 px-1 text-center text-xs font-bold leading-5 text-wood-900">{unread > 9 ? '9+' : unread}</span>
+        <span className="absolute right-0.5 top-0.5 min-w-5 rounded-full bg-gold-400 px-1 text-center text-xs font-bold leading-5 text-white">{unread > 9 ? '9+' : unread}</span>
       )}
     </Link>
   );

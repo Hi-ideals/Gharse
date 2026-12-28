@@ -34,7 +34,7 @@ export function EarningsPage() {
         <>
           <section className="rounded-3xl bg-wood-800 p-6 text-white">
             <p className="text-lg text-wood-100">Coming to you</p>
-            <p className="font-display text-5xl font-bold text-gold-400">{formatPrice(summary.duePaise)}</p>
+            <p className="font-display text-5xl font-bold text-gold-300">{formatPrice(summary.duePaise)}</p>
             <p className="mt-1 text-wood-100">Already sent: {formatPrice(summary.paidPaise)}</p>
           </section>
           <AccountCard />
@@ -160,7 +160,7 @@ function AccountForm({ account }) {
       <Field label="UPI ID" placeholder="name@bank" autoCapitalize="none" spellCheck={false} {...form.field('upiId')} />
       <Field label="Bank account number" inputMode="numeric" autoComplete="off" {...form.field('accountNumber')} />
       <Field label="IFSC code" autoCapitalize="characters" autoComplete="off" placeholder="SBIN0001234" {...form.field('ifsc')} />
-      <PasswordField label="Your Mane Ruchi password" autoComplete="current-password" hint="So that nobody else can change where your money goes." {...form.field('currentPassword')} />
+      <PasswordField label="Your Gharse password" autoComplete="current-password" hint="So that nobody else can change where your money goes." {...form.field('currentPassword')} />
       <Button type="submit" busy={form.busy}>Save account</Button>
     </form>
   );

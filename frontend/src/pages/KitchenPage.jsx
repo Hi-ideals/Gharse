@@ -21,7 +21,7 @@ export function KitchenPage() {
       <ScreenBar title="Kitchen" fallback="/kitchens" />
       {gone && (
         <Notice emoji="🚪" title="This kitchen is closed" action={<Button to="/browse" variant="dark">See other food</Button>}>
-          It is no longer on Mane Ruchi.
+          It is no longer on Gharse.
         </Notice>
       )}
       {seller.isError && !gone && <LoadError error={seller.error} retry={seller.refetch} />}

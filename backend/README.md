@@ -1,4 +1,4 @@
-# Mane Ruchi backend
+# Gharse backend
 
 Needs Node.js 22+ and PostgreSQL.
 

@@ -108,7 +108,7 @@ const TILE = `tap flex min-h-22 flex-col items-center justify-center gap-1.5 rou
   font-display font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-60`;
 const TILE_TONES = {
   plain: 'border-wood-100 bg-wood-50 text-wood-800 hover:border-wood-200 hover:bg-wood-100',
-  main: 'border-gold-400 bg-gold-400 text-wood-900 hover:bg-gold-300',
+  main: 'border-gold-400 bg-gold-400 text-white hover:bg-gold-500',
 };
 
 /** One thing the seller can do with this food: a link or a button, with an icon over its name. */

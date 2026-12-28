@@ -23,7 +23,7 @@ export function Toaster() {
           {toast.message}
           {toast.to && (
             <Link to={toast.to} viewTransition onClick={hideToast}
-              className="pointer-events-auto -my-2 py-2 font-bold text-gold-400">View</Link>
+              className="pointer-events-auto -my-2 py-2 font-bold text-gold-300">View</Link>
           )}
         </p>
       )}

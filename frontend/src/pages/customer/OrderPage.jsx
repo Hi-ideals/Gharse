@@ -91,13 +91,13 @@ function Headline({ order }) {
       <p className="mx-auto mt-1 max-w-sm text-lg leading-snug text-wood-100">{customer}</p>
       {order.cancelReason && <p className="mt-1 text-wood-100">Reason: {order.cancelReason}</p>}
       {isComing && (
-        <p className="mt-3 inline-block rounded-full bg-gold-400 px-4 py-1 font-display text-lg font-bold text-wood-900">
+        <p className="mt-3 inline-block rounded-full bg-gold-400 px-4 py-1 font-display text-lg font-bold text-white">
           {isPickup(order) ? 'Pick up' : 'Arrives'} {dayTimeInText(order.deliveryDate, order.deliveryTime)}
         </p>
       )}
       {order.refund && (
         <p className="mt-3 text-wood-100">
-          <strong className="text-gold-400">{formatPrice(order.refund.amountPaise)}</strong> {refundText(order.refund.status)}
+          <strong className="text-gold-300">{formatPrice(order.refund.amountPaise)}</strong> {refundText(order.refund.status)}
         </p>
       )}
     </section>

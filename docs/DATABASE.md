@@ -1,4 +1,4 @@
-# Mane Ruchi: Database Design
+# Gharse: Database Design
 
 This is the full target design. Tables are created in the phase that needs them, so `backend/migrations/` is the exact source of truth for what exists today.
 

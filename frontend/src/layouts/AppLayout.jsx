@@ -70,7 +70,7 @@ export function AppLayout() {
 }
 
 /**
- * A menu link: an icon and its name in a pill. The open page is gold. On narrower screens
+ * A menu link: an icon and its name in a pill. The open page is orange. On narrower screens
  * only the open page keeps its name, so the header never runs out of room.
  */
 function MenuLink({ to, end, Icon, children }) {
@@ -78,7 +78,7 @@ function MenuLink({ to, end, Icon, children }) {
     <NavLink to={to} end={end} viewTransition title={children}
       className={({ isActive }) => `group flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 font-display font-semibold transition-all duration-200 ${
         isActive
-          ? 'bg-gold-400 text-wood-900 shadow-md shadow-black/25'
+          ? 'bg-gold-400 text-white shadow-md shadow-black/25'
           : 'text-wood-100 hover:bg-white/10 hover:text-white'}`}>
       {({ isActive }) => (
         <>
@@ -90,14 +90,14 @@ function MenuLink({ to, end, Icon, children }) {
   );
 }
 
-/** The signed-in person: their initials in a gold circle, and their first name. */
+/** The signed-in person: their initials in an orange circle, and their first name. */
 function AccountLink({ user }) {
   const initials = user.fullName.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
   return (
     <NavLink to="/account" viewTransition title="Your account"
       className={({ isActive }) => `flex min-h-11 items-center gap-2 rounded-full py-1 pl-1 pr-3.5 font-display font-semibold ring-1 transition-colors ${
         isActive ? 'bg-white/15 ring-gold-400' : 'ring-white/15 hover:bg-white/10'}`}>
-      <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-sm font-bold text-wood-900" aria-hidden="true">{initials}</span>
+      <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-sm font-bold text-white" aria-hidden="true">{initials}</span>
       <span className="max-w-28 truncate">{firstName(user.fullName)}</span>
     </NavLink>
   );
@@ -123,7 +123,7 @@ function SiteHeader() {
         <Logo />
         {user?.role === 'USER'
           ? <ModeSwitch />
-          : !isShop && <span className="rounded-full bg-gold-400 px-3 font-display font-bold text-wood-900">{name}</span>}
+          : !isShop && <span className="rounded-full bg-gold-400 px-3 font-display font-bold text-white">{name}</span>}
         {isShop && <DeliverTo className="max-lg:hidden" />}
         <nav aria-label="Main" className="ml-auto flex items-center gap-2.5">
           <div className="flex items-center gap-1 rounded-full bg-black/20 p-1 ring-1 ring-white/10">
@@ -150,7 +150,7 @@ function SiteHeader() {
 function ModeSwitch() {
   const mode = useMode();
   const side = (isActive) => `flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3 font-display font-bold transition-colors lg:px-4 ${
-    isActive ? 'bg-gold-400 text-wood-900' : 'text-wood-100 hover:bg-white/10 hover:text-white'}`;
+    isActive ? 'bg-gold-400 text-white' : 'text-wood-100 hover:bg-white/10 hover:text-white'}`;
   return (
     <nav aria-label="Mode" className="flex shrink-0 rounded-full bg-black/25 p-1 ring-1 ring-white/15">
       <NavLink to="/" viewTransition aria-current={mode === 'shop' ? 'page' : undefined} className={() => side(mode === 'shop')}>
@@ -169,7 +169,7 @@ function ModeButton() {
   const [to, Icon, label, name] = isSeller ? ['/', ShoppingBag, 'Buy', 'Customer'] : ['/seller', ChefHat, 'Sell', 'Seller'];
   return (
     <Link to={to} viewTransition aria-label={`Switch to ${name} mode`}
-      className="tap fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-16 flex-col items-center justify-center rounded-full bg-gold-400 text-wood-900 shadow-card ring-4 ring-white">
+      className="tap fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-16 flex-col items-center justify-center rounded-full bg-gold-400 text-white shadow-card ring-4 ring-white">
       <span className="flex items-center"><ArrowLeftRight className="size-3.5" aria-hidden="true" /><Icon className="size-6" aria-hidden="true" /></span>
       <span className="font-display text-xs font-bold leading-none">{label}</span>
     </Link>

@@ -1,4 +1,4 @@
-# Mane Ruchi frontend
+# Gharse frontend
 
 React, Vite and Tailwind CSS, in JavaScript. Phones get an app with bottom tabs that can be installed (PWA). Larger screens (768 px and up) get a website. Both use the same pages.
 

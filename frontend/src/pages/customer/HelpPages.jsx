@@ -75,7 +75,7 @@ export function ComplaintPage() {
   );
 }
 
-export function Message({ message, isOwn, author = 'Mane Ruchi team' }) {
+export function Message({ message, isOwn, author = 'Gharse team' }) {
   const side = isOwn
     ? 'self-end rounded-br-md bg-wood-800 text-white'
     : 'self-start rounded-bl-md bg-white shadow-card';

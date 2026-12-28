@@ -87,7 +87,7 @@ function ToDo() {
   if (!count) return null;
   return (
     <Link to="/delivery/mine" viewTransition
-      className="tap mb-5 flex items-center gap-4 rounded-3xl bg-gold-400 p-4 text-wood-900 shadow-card md:p-5">
+      className="tap mb-5 flex items-center gap-4 rounded-3xl bg-gold-400 p-4 text-white shadow-card md:p-5">
       <span className="text-4xl" aria-hidden="true">📦</span>
       <span className="flex-1 leading-tight">
         <span className="block font-display text-xl font-bold">You have {count === 1 ? '1 delivery' : `${count} deliveries`} to do</span>

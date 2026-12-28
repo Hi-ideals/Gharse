@@ -17,7 +17,7 @@ export function AppStatus() {
         <div role="status" className="fixed inset-x-4 bottom-44 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-ink py-2.5 pl-5 pr-2.5 text-white shadow-card md:bottom-8">
           <p className="flex-1 font-medium">A new version is ready ✨</p>
           <button type="button" className="min-h-11 px-2 font-semibold" onClick={() => setNeedRefresh(false)}>Later</button>
-          <button type="button" className="tap min-h-11 rounded-xl bg-gold-400 px-4 font-semibold text-wood-900"
+          <button type="button" className="tap min-h-11 rounded-xl bg-gold-400 px-4 font-semibold text-white"
             onClick={() => updateServiceWorker(true)}>Update</button>
         </div>
       )}

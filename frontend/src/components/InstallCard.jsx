@@ -12,7 +12,7 @@ export function InstallCard() {
     <section className="flex items-center gap-4 rounded-3xl bg-white p-4 shadow-card">
       <img src="/icon-192.png" alt="" className="size-14" />
       <div className="flex-1">
-        <h2 className="text-lg">Keep Mane Ruchi on your phone 📲</h2>
+        <h2 className="text-lg">Keep Gharse on your phone 📲</h2>
         <p className="leading-snug text-muted">
           {mode === 'ios' ? 'Tap Share, then “Add to Home Screen”.' : 'Opens like an app and uses very little space.'}
         </p>

@@ -7,7 +7,7 @@ self.addEventListener('push', (event) => {
   } catch {
     message = { body: event.data?.text() };
   }
-  const title = message.title || 'Mane Ruchi';
+  const title = message.title || 'Gharse';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: message.body || '',

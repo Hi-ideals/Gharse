@@ -95,7 +95,7 @@ function SoldOut({ deliverTo }) {
 const Tagline = ({ className = '' }) => (
   <h1 className={`leading-[1.04]! ${className}`}>
     <span className="hero-rise block whitespace-nowrap">Order now.</span>
-    <span className="hero-rise block whitespace-nowrap text-gold-400" style={{ '--i': 1 }}>Homemade meals,</span>
+    <span className="hero-rise block whitespace-nowrap text-gold-300" style={{ '--i': 1 }}>Homemade meals,</span>
     <span className="hero-rise block whitespace-nowrap" style={{ '--i': 2 }}>made with love.</span>
   </h1>
 );
@@ -111,7 +111,7 @@ function PhoneHero() {
         <div className="flex items-center justify-between pt-2"><Logo /><div className="flex items-center"><DeliverTo /><NotificationBell /></div></div>
         <p className="mt-4 text-lg">{user ? `Namaste, ${firstName(user.fullName)} 🙏` : 'Namaste 🙏'}</p>
         <Tagline className={`mt-1 text-[clamp(2.1rem,10.4vw,2.9rem)] ${hasPhoto ? '' : 'max-w-60'}`} />
-        <p className="mt-2.5 text-lg font-medium text-wood-100"><span className="text-gold-400">100%</span> vegetarian 🌿</p>
+        <p className="mt-2.5 text-lg font-medium text-wood-100"><span className="text-gold-300">100%</span> vegetarian 🌿</p>
         {/* A photo goes under the words, whole: beside them it would cover them. */}
         <MealPicture photoClass="mt-3 w-full" drawingClass={null} />
         <Link to="/browse?focus=1" viewTransition className="tap mt-4 flex h-13 items-center gap-3 rounded-2xl bg-white px-4 text-lg text-muted">
@@ -155,7 +155,7 @@ function NothingYet({ deliverTo }) {
   return (
     <Notice emoji="🍽️" title={deliverTo ? `No food near ${deliverTo} yet` : 'No food is listed yet'}
       action={<Button to={user ? '/seller' : '/register?next=/seller'} variant="dark">Sell your food</Button>}>
-      {deliverTo ? 'Try another PIN code, or check again tomorrow.' : 'Love to cook? Be the first kitchen on Mane Ruchi.'}
+      {deliverTo ? 'Try another PIN code, or check again tomorrow.' : 'Love to cook? Be the first kitchen on Gharse.'}
     </Notice>
   );
 }

@@ -17,7 +17,7 @@ import { PushBanner } from '../../components/PushAlerts.jsx';
 const rateBadge = (order) => {
   if (order.status !== 'DELIVERED') return null;
   if (order.review) return <Stars value={order.review.rating} className="size-3.5" />;
-  return <span className="rounded-full bg-gold-400 px-2.5 py-0.5 text-sm font-bold text-wood-900">⭐ Rate it</span>;
+  return <span className="rounded-full bg-gold-400 px-2.5 py-0.5 text-sm font-bold text-white">⭐ Rate it</span>;
 };
 
 const isOpen = (order) => ['open', 'urgent'].includes(ORDER_STATUS[order.status].tone);

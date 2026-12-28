@@ -49,7 +49,7 @@ export function RegisterPage() {
   const search = params.size ? `?${params}` : '';
 
   return (
-    <AuthLayout title={isPartner ? 'Deliver with us 🛵' : 'Join Mane Ruchi 🍛'}
+    <AuthLayout title={isPartner ? 'Deliver with us 🛵' : 'Join Gharse 🍛'}
       subtitle={isPartner ? 'Create your account first. Then send your details and documents for approval.' : 'One account to order food and to sell your own.'}
       footer={<>Already have an account? <Link className={AUTH_LINK} to={`/login${search}`} replace>Log in</Link></>}>
       <form {...form.formProps} className="flex flex-col gap-4">

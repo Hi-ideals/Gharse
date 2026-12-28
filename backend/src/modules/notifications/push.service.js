@@ -102,7 +102,7 @@ export async function sendTestAlert(userId, endpoint) {
   if (!rows[0]) return false;
   return sendTo(rows[0], {
     title: 'Test alert ✅',
-    body: 'Alerts from Mane Ruchi reach this device.',
+    body: 'Alerts from Gharse reach this device.',
     url: '/notifications',
     tag: 'test-alert',
   });

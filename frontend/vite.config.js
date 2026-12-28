@@ -3,8 +3,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const WOOD = '#4b1b11';
-const CREAM = '#fff0c9';
+// From the Gharse logo: the green of "Ghar" and the cream page.
+const WOOD = '#0f4a1c';
+const CREAM = '#fffaf0';
 
 export default defineConfig(({ mode }) => {
   const target = loadEnv(mode, process.cwd(), '').API_TARGET || 'http://localhost:5000';
@@ -28,8 +29,8 @@ export default defineConfig(({ mode }) => {
         includeAssets: ['apple-touch-icon.png'],
         manifest: {
           id: '/',
-          name: 'Mane Ruchi',
-          short_name: 'Mane Ruchi',
+          name: 'Gharse',
+          short_name: 'Gharse',
           description: 'Pre-order vegetarian home-cooked food from kitchens near you.',
           lang: 'en-IN',
           start_url: '/',

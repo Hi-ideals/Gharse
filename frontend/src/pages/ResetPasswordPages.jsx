@@ -23,7 +23,7 @@ export function ForgotPasswordPage() {
     return (
       <AuthLayout title="Check your email 📬" subtitle="" footer={backToLogin}>
         <p className="text-lg leading-relaxed">
-          If <strong className="break-all">{sentTo}</strong> has a Mane Ruchi account, we have sent it a link to choose a new password.
+          If <strong className="break-all">{sentTo}</strong> has a Gharse account, we have sent it a link to choose a new password.
         </p>
         <p className="mt-3 leading-relaxed text-muted">
           The link works for 30 minutes. Not there? Look in Spam, or wait 2 minutes and try again.

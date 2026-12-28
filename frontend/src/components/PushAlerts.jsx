@@ -31,7 +31,7 @@ export function PushBanner({ who, className = '' }) {
   const [title, text] = WHY[who];
   return (
     <section className={`flex items-start gap-4 rounded-3xl bg-wood-800 p-4 text-white shadow-card ${className}`}>
-      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold-400 text-wood-900">
+      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold-400 text-white">
         <BellRing className="size-6" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">

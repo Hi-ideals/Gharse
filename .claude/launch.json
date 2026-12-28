@@ -13,7 +13,7 @@
       "port": 5000
     },
     {
-      "name": "mane-ruchi-frontend",
+      "name": "gharse-frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",

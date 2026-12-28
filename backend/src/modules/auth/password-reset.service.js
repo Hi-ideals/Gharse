@@ -16,10 +16,10 @@ const hash = (token) => createHash('sha256').update(token).digest('hex');
 function resetEmail(user, link) {
   return {
     to: user.email,
-    subject: 'Reset your Mane Ruchi password',
+    subject: 'Reset your Gharse password',
     ...render({
       heading: 'Reset your password',
-      intro: `Hi ${user.full_name.trim().split(/\s+/)[0]}, someone asked to reset the password of your Mane Ruchi account. If it was you, choose a new password here.`,
+      intro: `Hi ${user.full_name.trim().split(/\s+/)[0]}, someone asked to reset the password of your Gharse account. If it was you, choose a new password here.`,
       button: { label: 'Choose a new password', url: link },
       note: `The link works once, for ${LINK_MINUTES} minutes.\nIf you did not ask for this, ignore this email. Your password stays the same.`,
     }),

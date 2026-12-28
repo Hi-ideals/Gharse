@@ -1,4 +1,4 @@
-# Mane Ruchi
+# Gharse
 
 Pre-order vegetarian home-cooked food. Customers order ahead, home cooks sell, delivery partners bring it, and the admin runs it all.
 

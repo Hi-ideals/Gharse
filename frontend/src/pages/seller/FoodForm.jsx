@@ -205,7 +205,7 @@ function Photos({ photos, setPhotos, error }) {
       {cover && (
         <div className="mt-4 grid grid-cols-4 gap-2">
           <Photo photo={cover} onRemove={remove} className="col-span-2 row-span-2">
-            <span className="absolute bottom-2 left-2 rounded-lg bg-gold-400 px-2 text-sm font-bold">Main photo</span>
+            <span className="absolute bottom-2 left-2 rounded-lg bg-gold-400 px-2 text-sm font-bold text-white">Main photo</span>
           </Photo>
           {others.map((photo) => <Photo key={photo.key} photo={photo} onRemove={remove} onPick={makeCover} />)}
         </div>

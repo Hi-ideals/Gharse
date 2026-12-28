@@ -32,7 +32,7 @@ export function AdminLayout() {
 }
 
 const link = ({ isActive }) =>
-  `flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium transition-colors ${isActive ? 'bg-gold-400 font-bold text-wood-900' : 'hover:bg-white/10'}`;
+  `flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium transition-colors ${isActive ? 'bg-gold-400 font-bold text-white' : 'hover:bg-white/10'}`;
 
 function SideMenu() {
   const [logOut, isLeaving] = useLogout();

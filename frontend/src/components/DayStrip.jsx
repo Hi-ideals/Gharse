@@ -29,7 +29,7 @@ function DayButton({ selected, ...props }) {
   return (
     <button type="button" aria-pressed={selected}
       className={`tap flex h-20 min-w-18 flex-col items-center justify-center rounded-2xl border-2 px-2 transition-colors
-        ${selected ? 'border-gold-400 bg-gold-400 text-wood-900' : 'border-line bg-white text-ink hover:border-wood-300'}`}
+        ${selected ? 'border-gold-400 bg-gold-400 text-white' : 'border-line bg-white text-ink hover:border-wood-300'}`}
       {...props} />
   );
 }

@@ -18,7 +18,7 @@ export function Stars({ value, className = 'size-4' }) {
             <Star className={`${className} fill-wood-100 text-wood-100`} aria-hidden="true" />
             {fill > 0 && (
               <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-                <Star className={`${className} fill-gold-500 text-gold-500`} aria-hidden="true" />
+                <Star className={`${className} fill-star text-star`} aria-hidden="true" />
               </span>
             )}
           </span>
@@ -34,7 +34,7 @@ export function RatingBadge({ rating, className = '', dark = false }) {
   return (
     <span className={`inline-flex items-center gap-1 text-sm font-bold ${dark ? 'text-white' : 'text-wood-900'} ${className}`}
       aria-label={`Rated ${rating.average} out of 5 by ${rating.count} ${rating.count === 1 ? 'person' : 'people'}`}>
-      <Star className="size-4 fill-gold-500 text-gold-500" aria-hidden="true" />
+      <Star className="size-4 fill-star text-star" aria-hidden="true" />
       {rating.average.toFixed(1)}
       <span className={`font-medium ${dark ? 'text-wood-100' : 'text-muted'}`}>({rating.count})</span>
     </span>
@@ -53,7 +53,7 @@ export function StarPicker({ value, onChange, error }) {
             <input type="radio" name={name} value={n} checked={value === n} onChange={() => onChange(n)}
               className="sr-only" aria-invalid={Boolean(error)} />
             <Star aria-hidden="true"
-              className={`size-11 transition-colors ${n <= value ? 'fill-gold-500 text-gold-500' : 'fill-white text-wood-200'}`} />
+              className={`size-11 transition-colors ${n <= value ? 'fill-star text-star' : 'fill-white text-wood-200'}`} />
             <span className="sr-only">{n} {n === 1 ? 'star' : 'stars'}, {STAR_WORDS[n]}</span>
           </label>
         ))}
@@ -78,9 +78,9 @@ function Summary({ summary }) {
         {summary.stars.map(({ stars, count }) => (
           <div key={stars} className="flex items-center gap-2 text-sm">
             <span className="w-3 text-right font-semibold">{stars}</span>
-            <Star className="size-3.5 fill-gold-500 text-gold-500" aria-hidden="true" />
+            <Star className="size-3.5 fill-star text-star" aria-hidden="true" />
             <span className="h-2 flex-1 overflow-hidden rounded-full bg-wood-100">
-              <span className="block h-full rounded-full bg-gold-500" style={{ width: `${(count / summary.count) * 100}%` }} />
+              <span className="block h-full rounded-full bg-star" style={{ width: `${(count / summary.count) * 100}%` }} />
             </span>
             <span className="w-6 text-right tabular-nums text-muted">{count}</span>
           </div>

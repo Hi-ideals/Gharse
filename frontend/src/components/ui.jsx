@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { CircleAlert, LoaderCircle } from 'lucide-react';
 
 const BUTTONS = {
-  primary: 'bg-gold-400 text-wood-900 hover:bg-gold-500',
+  primary: 'bg-gold-400 text-white hover:bg-gold-500 shadow-sm shadow-gold-500/30',
   dark: 'bg-wood-800 text-white hover:bg-wood-900',
   outline: 'border-2 border-wood-200 bg-white text-wood-800 hover:border-wood-600',
   quiet: 'text-wood-800 hover:bg-wood-100',
