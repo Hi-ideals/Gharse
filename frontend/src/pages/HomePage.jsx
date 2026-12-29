@@ -106,13 +106,13 @@ function PhoneHero() {
   const hasPhoto = Boolean(useQuery(homeQuery()).data?.heroImage);
   return (
     <header className="safe-top relative overflow-hidden rounded-b-4xl border-b-4 border-gold-400 bg-wood-800 px-4 pb-22 text-white">
-      <MealPicture photoClass={null} drawingClass="absolute -right-24 top-20 w-64" />
+      <MealPicture photoClass={null} drawingClass="absolute -right-24 top-20 w-64" steam />
       <div className="relative">
         <div className="flex items-center justify-between pt-2"><Logo /><div className="flex items-center"><DeliverTo /><NotificationBell /></div></div>
         <p className="mt-4 text-lg">{user ? `Namaste, ${firstName(user.fullName)} 🙏` : 'Namaste 🙏'}</p>
         <Tagline className={`mt-1 text-[clamp(2.1rem,10.4vw,2.9rem)] ${hasPhoto ? '' : 'max-w-60'}`} />
         {/* A photo goes under the words, whole: beside them it would cover them. */}
-        <MealPicture photoClass="mt-3 w-full" drawingClass={null} />
+        <MealPicture photoClass="mt-3 w-full" drawingClass={null} steam />
         <Link to="/browse?focus=1" viewTransition className="tap mt-4 flex h-13 items-center gap-3 rounded-2xl bg-white px-4 text-lg text-muted">
           <Search className="size-5" aria-hidden="true" /> Search dosa, biryani, a kitchen…
         </Link>
@@ -134,7 +134,7 @@ function DesktopHero({ onSearch }) {
             <SearchField value="" onSearch={(q) => q && onSearch(q)} className="mt-8 max-w-lg" />
           </div>
         </div>
-        <MealPicture photoClass="hero-plate mx-auto w-full max-w-xl" drawingClass="hero-plate w-[115%]" />
+        <MealPicture photoClass="hero-plate mx-auto w-full max-w-xl" drawingClass="hero-plate w-[115%]" steam />
       </div>
     </section>
   );

@@ -53,7 +53,9 @@ export function Progress({ order }) {
             {index < steps.length - 1 && (
               <span className={`absolute left-5 top-10 h-[calc(100%-2.5rem)] w-0.5 ${index < current ? 'bg-leaf-600' : 'bg-line'}`} aria-hidden="true" />
             )}
-            <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full text-xl ${isCurrent ? 'bg-gold-400 ring-4 ring-gold-100' : look}`}>
+            {/* The key changes when the step is reached, so its icon spins in again right then. */}
+            <span key={`${done}-${isCurrent}`} aria-hidden="true" style={{ '--i': index }}
+              className={`grid size-10 shrink-0 place-items-center rounded-full text-xl ${done ? (isCurrent ? 'step-now' : 'step-pop') : ''} ${isCurrent ? 'bg-gold-400 ring-4 ring-gold-100' : look}`}>
               {done && !isCurrent ? <Check className="size-5" strokeWidth={3} /> : emoji}
             </span>
             <span className={`pt-1 leading-tight ${done ? '' : 'text-muted'}`}>

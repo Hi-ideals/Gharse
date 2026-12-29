@@ -2,6 +2,7 @@ import { House, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useIsMobile } from '../hooks/device.js';
+import { useTilt } from '../hooks/useTilt.js';
 import { formatDayTime, formatPrice } from '../utils/format.js';
 import { Countdown } from './Countdown.jsx';
 import { Reveal } from './Reveal.jsx';
@@ -37,9 +38,11 @@ const PickupBadge = ({ listing, className = '' }) => listing.offersPickup && lis
 );
 
 export function FoodCard({ listing, className = '' }) {
+  const tilt = useTilt();
   return (
-    <Link to={`/food/${listing.id}`} viewTransition
-      className={`tap group flex flex-col rounded-3xl bg-white shadow-card ${className}`}>
+    <Link to={`/food/${listing.id}`} viewTransition {...tilt}
+      className={`tap tilt group flex flex-col rounded-3xl bg-white shadow-card ${className}`}>
+      <span className="tilt-shine" aria-hidden="true" />
       <div className="relative overflow-hidden rounded-t-3xl">
         <FoodPhoto image={listing.images[0]}
           className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-105" />
@@ -66,8 +69,10 @@ export function FoodCard({ listing, className = '' }) {
 
 /** The compact form used in phone lists. */
 export function FoodRow({ listing }) {
+  const tilt = useTilt();
   return (
-    <Link to={`/food/${listing.id}`} viewTransition className="tap block rounded-3xl bg-white p-3 shadow-card">
+    <Link to={`/food/${listing.id}`} viewTransition {...tilt} className="tap tilt block rounded-3xl bg-white p-3 shadow-card">
+      <span className="tilt-shine" aria-hidden="true" />
       <div className="flex gap-3.5">
         <div className="relative shrink-0">
           <FoodPhoto image={listing.images[0]} className="size-28 rounded-2xl" />

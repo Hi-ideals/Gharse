@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { cancelOrder, orderQuery, useChange } from '../../api/mine.js';
 import { ReviewCard } from '../../components/ReviewCard.jsx';
@@ -85,8 +86,9 @@ function Headline({ order }) {
   const justPaid = state?.justPaid && order.status === 'PAID';
   const isComing = ['PAID', 'PREPARING', 'READY', 'OUT_FOR_DELIVERY'].includes(order.status);
   return (
-    <section className="rounded-3xl bg-wood-800 p-6 text-center text-white" role="status">
-      <span className="text-6xl" aria-hidden="true">{emoji}</span>
+    <section className="relative overflow-hidden rounded-3xl bg-wood-800 p-6 text-center text-white" role="status">
+      {justPaid && <Confetti />}
+      <span className={`text-6xl ${justPaid ? 'paid-plate' : ''}`} aria-hidden="true">{justPaid ? '🍽️' : emoji}</span>
       <h2 className="mt-2 text-3xl">{justPaid ? 'Yay, your order is confirmed!' : label}</h2>
       <p className="mx-auto mt-1 max-w-sm text-lg leading-snug text-wood-100">{customer}</p>
       {order.cancelReason && <p className="mt-1 text-wood-100">Reason: {order.cancelReason}</p>}
@@ -104,6 +106,20 @@ function Headline({ order }) {
   );
 }
 
+const CONFETTI_COLOURS = ['#f25500', '#ff8d02', '#ffb300', '#3d9a1f', '#ffffff', '#e0260c'];
+/** Pieces of paper that fall once over the headline, each its own way. */
+const PIECES = Array.from({ length: 34 }, (_, i) => ({
+  '--x': `${(i * 37) % 100}%`,
+  '--c': CONFETTI_COLOURS[i % CONFETTI_COLOURS.length],
+  '--w': `${6 + (i % 4) * 2}px`,
+  '--d': `${((i * 7) % 10) * 0.06}s`,
+  '--t': `${2.2 + (i % 5) * 0.25}s`,
+  '--dx': `${((i % 7) - 3) * 18}px`,
+  '--spin': `${540 + (i % 3) * 180}deg`,
+  '--turn': `${(i % 2 ? 1 : -1) * (120 + i * 9)}deg`,
+}));
+const Confetti = () => <span className="confetti" aria-hidden="true">{PIECES.map((style, i) => <i key={i} style={style} />)}</span>;
+
 function PayCard({ order }) {
   const left = useCountdown(order.payBefore);
   const { pay, busy } = usePay();
@@ -119,12 +135,33 @@ function PayCard({ order }) {
   );
 }
 
-const CodeCard = ({ code, pickup }) => (
-  <section className="rounded-3xl border-2 border-dashed border-gold-500 bg-gold-100 p-5 text-center">
-    <h2 className="text-lg">Your {pickup ? 'pickup' : 'delivery'} code 🔑</h2>
-    <p className="my-1 font-display text-5xl font-bold tracking-[0.25em] [text-indent:0.25em]">{code}</p>
-    <p className="leading-snug">
-      {pickup ? 'Show it at the kitchen when you collect your food.' : 'Tell it to the delivery partner only when the food is in your hands.'}
-    </p>
-  </section>
-);
+/** Turns over to show the code when the page opens. Tapping turns it face down again, to hide it. */
+function CodeCard({ code, pickup }) {
+  const [hidden, setHidden] = useState(false);
+  // The opening turn plays once; after it, taps turn the card with a transition.
+  const [opening, setOpening] = useState(true);
+  const turn = () => setHidden(!hidden);
+  return (
+    <div role="button" tabIndex={0} onClick={turn} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); turn(); } }}
+      onAnimationEnd={() => setOpening(false)} data-side={hidden ? 'back' : 'front'}
+      aria-label={hidden ? 'Show your code' : undefined} className={`flip block w-full cursor-pointer ${opening ? 'flip-in' : ''}`}>
+      <div className="flip-inner">
+        <section className="rounded-3xl border-2 border-dashed border-gold-500 bg-gold-100 p-5 text-center">
+          <h2 className="text-lg">Your {pickup ? 'pickup' : 'delivery'} code 🔑</h2>
+          <p className="my-1 font-display text-5xl font-bold tracking-[0.25em] [text-indent:0.25em]">{code}</p>
+          <p className="leading-snug">
+            {pickup ? 'Show it at the kitchen when you collect your food.' : 'Tell it to the delivery partner only when the food is in your hands.'}
+          </p>
+          <p className="mt-2 text-sm text-muted">Tap to hide it</p>
+        </section>
+        <span className="flip-back grid place-items-center rounded-3xl bg-wood-800 p-5 text-center text-white" aria-hidden="true">
+          <span>
+            <span className="block text-5xl">🔑</span>
+            <span className="mt-2 block font-display text-xl font-bold">Your {pickup ? 'pickup' : 'delivery'} code</span>
+            <span className="block text-wood-100">Tap to see it</span>
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
