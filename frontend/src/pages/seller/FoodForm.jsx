@@ -23,8 +23,8 @@ function usualDeadline(cookingDay) {
 
 function startValues(source, isCopy) {
   const deliveryDate = isCopy || !source ? dayFromNow(1) : source.deliveryDate;
-  const daysBefore = source && source.preparationDate < source.deliveryDate ? 1 : 0;
-  const preparationDate = isCopy || !source ? addDays(deliveryDate, -daysBefore) : source.preparationDate;
+  // Food is cooked on the day it is delivered.
+  const preparationDate = isCopy || !source ? deliveryDate : source.preparationDate;
   return {
     title: source?.title ?? '',
     description: source?.description ?? '',
@@ -97,9 +97,6 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
     set('preparationDate', next.preparationDate);
     if (!deadlineChosen.current) set('deadline', usualDeadline(next.preparationDate), 'orderDeadline');
   };
-  const cooksBefore = values.preparationDate < values.deliveryDate;
-  // Food for today can only be cooked today, because yesterday is over.
-  const isToday = values.deliveryDate === dayFromNow(0);
   const submitAs = (publish) => ({ type: 'submit', onClick: () => { shouldPublish.current = publish; } });
 
   return (
@@ -148,14 +145,9 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
       <Card className="flex flex-col gap-4">
         <fieldset disabled={hasOrders} className="min-w-0 disabled:opacity-50">
           <legend className="mb-2 font-semibold">{values.offersDelivery ? 'Delivery day' : 'Pickup day'}</legend>
-          <DayStrip days={30} withAnyDay={false} value={values.deliveryDate} className="-mx-5 scroll-px-5 px-5"
-            onChange={(day) => setDates({ deliveryDate: day, preparationDate: cooksBefore && day !== dayFromNow(0) ? addDays(day, -1) : day })} />
+          <DayStrip days={8} withAnyDay={false} value={values.deliveryDate} className="-mx-5 scroll-px-5 px-5"
+            onChange={(day) => setDates({ deliveryDate: day, preparationDate: day })} />
           {form.error('deliveryDate') && <p className="mt-1.5 text-sm font-medium text-clay-600">{form.error('deliveryDate')}</p>}
-          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Cooking day">
-            <span className="mr-1 font-semibold">Cooked</span>
-            <Chip selected={!cooksBefore} onClick={() => setDates({ preparationDate: values.deliveryDate })}>Same day</Chip>
-            <Chip selected={cooksBefore} disabled={isToday} className="disabled:opacity-40" onClick={() => setDates({ preparationDate: addDays(values.deliveryDate, -1) })}>Day before</Chip>
-          </div>
           <Field label={values.offersDelivery ? 'Delivery time' : 'Pickup time'} type="time" className="mt-5 max-w-56"
             hint={values.offersDelivery ? 'Customers and the delivery partner see this time.' : 'Customers see this time.'}
             {...form.field('deliveryTime')} />
