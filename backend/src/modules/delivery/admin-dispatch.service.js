@@ -1,6 +1,7 @@
 import { withTransaction } from '../../config/db.js';
 import { conflict, notFound } from '../../utils/errors.js';
 import { formatDate } from '../../utils/format.js';
+import { emailPartnerAssigned } from '../email/order-emails.js';
 import { notify } from '../notifications/notifications.service.js';
 import { announceClosed, broadcastRequest, finishDelivery, lockDelivery } from './dispatch.service.js';
 
@@ -53,6 +54,7 @@ export const assignPartner = (adminId, orderId, { partnerId, reason }) =>
       body: `${order.title} × ${order.quantity}, for ${formatDate(order.delivery_date)}.`,
       orderId,
     });
+    emailPartnerAssigned(client, orderId, partnerId);
     await notify(client, [order.customer_id, order.seller_id], {
       type: 'DELIVERY_ACCEPTED',
       title: 'Delivery partner assigned',

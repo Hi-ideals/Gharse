@@ -7,7 +7,7 @@ const razorpay = await startFakeRazorpay();
 process.env.TEST_RAZORPAY_URL = razorpay.url;
 const { PASSWORD, app, loginAdmin, pool, post, request, resetDatabase, sentEmails } = await import('./helpers.js');
 const { DELIVERY_CHARGE, code, newCustomer, newSeller, order, publish } = await import('./factories.js');
-const { paidOrder } = await import('./delivery-factories.js');
+const { act, newPartner, paidOrder } = await import('./delivery-factories.js');
 const { processDueEmails, setMailSender } = await import('../src/modules/email/mailer.js');
 
 let admin;
@@ -204,6 +204,38 @@ test('a reset link expires, and blocked accounts get none', async () => {
   const blocked = await newCustomer();
   await pool.query("UPDATE users SET status = 'BLOCKED' WHERE id = $1", [blocked.id]);
   assert.equal((await forgot(await emailOf(blocked))).status, 204);
+  await new Promise((r) => { setTimeout(r, 150); });
+  assert.equal(sentEmails.length, 0);
+});
+
+test('the partner who gets a delivery is emailed its details, once', async () => {
+  const id = await paidOrder(razorpay, await newCustomer(), food, 1);
+  await waitFor(2);
+  sentEmails.length = 0;
+
+  const first = await newPartner(admin);
+  await pool.query("UPDATE users SET full_name = 'Manju Patil' WHERE id = $1", [first.id]);
+  assert.equal((await act(first, id, 'accept')).status, 200);
+  await waitFor(1);
+  const mail = await to(first);
+  assert.match(mail.subject, /^Delivery MR\d+ is yours: Holige <b>& more<\/b> × 1 on \w{3}, \d+ \w{3}, 1:00 PM$/);
+  assert.match(mail.text, /Hi Manju/);
+  assert.match(mail.text, /Pick up from:/);
+  assert.match(mail.text, /Kitchen phone:/);
+  assert.match(mail.text, /Deliver to:/);
+  assert.match(mail.text, /You earn: ₹/);
+  assert.match(mail.text, new RegExp(`/delivery/orders/${id}`));
+
+  // The admin moves it to someone else: only the new partner is emailed.
+  sentEmails.length = 0;
+  const second = await newPartner(admin);
+  assert.equal((await post(`/admin/orders/${id}/assign`, { partnerId: second.id, reason: 'Bike broke down' }, admin.token)).status, 200);
+  await waitFor(1);
+  assert.ok(await to(second));
+
+  // Back to the first partner: they already have that email, so no second copy.
+  sentEmails.length = 0;
+  assert.equal((await post(`/admin/orders/${id}/assign`, { partnerId: first.id, reason: 'Fixed' }, admin.token)).status, 200);
   await new Promise((r) => { setTimeout(r, 150); });
   assert.equal(sentEmails.length, 0);
 });

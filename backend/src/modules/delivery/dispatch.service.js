@@ -4,6 +4,7 @@ import { sendToPartners } from '../../realtime.js';
 import { hhmm, indiaDate } from '../../utils/dates.js';
 import { AppError, conflict, notFound } from '../../utils/errors.js';
 import { formatDate, formatPaise, formatWhen } from '../../utils/format.js';
+import { emailPartnerAssigned } from '../email/order-emails.js';
 import { notify } from '../notifications/notifications.service.js';
 import { changeStatus } from '../orders/order-status.js';
 import { recordEarnings } from '../payouts/payouts.service.js';
@@ -188,6 +189,7 @@ export async function acceptRequest(partnerId, orderId) {
        VALUES ($1, $2, 'ACCEPTED', $2)`,
       [orderId, partnerId],
     );
+    emailPartnerAssigned(client, orderId, partnerId);
     await notify(client, [order.customer_id, order.seller_id], {
       type: 'DELIVERY_ACCEPTED',
       title: 'Delivery partner assigned',

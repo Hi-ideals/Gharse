@@ -134,6 +134,48 @@ function sellerCancelled(o) {
   };
 }
 
+function partnerAssigned(o, partner) {
+  const a = o.delivery_address;
+  return {
+    kind: 'DELIVERY_ASSIGNED',
+    userId: partner.id,
+    to: partner.email,
+    subject: `Delivery ${number(o)} is yours: ${food(o)} on ${whenOf(o)}`,
+    ...render({
+      heading: 'A delivery is assigned to you 🛵',
+      intro: `Hi ${firstName(partner.full_name)}, please deliver ${food(o)} on ${whenOf(o)}.`,
+      rows: [
+        ['Order', number(o)],
+        ['Food', food(o)],
+        ['Deliver on', whenOf(o)],
+        ['Pick up from', `${o.kitchen_name}\n${o.pickup_address}\n${o.seller_city} ${o.seller_pincode}`],
+        ['Kitchen phone', o.seller_phone],
+        ['Deliver to', [a.recipientName ?? a.recipient_name, a.line1, a.landmark, `${a.city} ${a.pincode}`].filter(Boolean).join('\n')],
+        ...(a.phone ? [['Customer phone', a.phone]] : []),
+        ['You earn', formatPaise(o.delivery_charge_paise)],
+      ],
+      note: 'Ask the customer for their delivery code when you hand over the food.',
+      button: { label: 'Open the delivery', path: `/delivery/orders/${o.id}` },
+    }),
+  };
+}
+
+/** Emails the partner who now has this delivery. Called inside the transaction, sent after it commits. */
+export function emailPartnerAssigned(client, orderId, partnerId) {
+  afterCommit(client, async () => {
+    try {
+      const [{ rows: orders }, { rows: partners }] = await Promise.all([
+        query(ORDER, [orderId]),
+        query('SELECT id, email, full_name FROM users WHERE id = $1 AND deleted_at IS NULL', [partnerId]),
+      ]);
+      if (!orders[0] || !partners[0]) return;
+      await queueEmail({ ...partnerAssigned(orders[0], partners[0]), orderId });
+    } catch (error) {
+      console.error('Delivery email failed:', error.message);
+    }
+  });
+}
+
 /** Builds and sends the emails for an order that was just paid or cancelled. */
 export async function sendOrderEmails(orderId, status) {
   const { rows } = await query(ORDER, [orderId]);
