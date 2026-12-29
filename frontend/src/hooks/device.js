@@ -25,9 +25,14 @@ const isInstalled = () =>
   window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-/** `mode` is 'prompt', 'ios' (needs manual steps) or null when installing is not possible. */
+/**
+ * `mode` is 'prompt', 'ios' (needs manual steps) or null when installing is not possible.
+ * `help` is the same, but on any phone browser falls back to 'menu': the browser's own menu
+ * can still add the app when it gives no install prompt, for example after a "Not now".
+ */
 export function useInstall() {
   const prompt = installPrompt.use();
+  const isPhone = useIsMobile();
   let mode = null;
   if (!isInstalled()) {
     if (prompt) mode = 'prompt';
@@ -35,6 +40,7 @@ export function useInstall() {
   }
   return {
     mode,
+    help: mode ?? (isPhone && !isInstalled() ? 'menu' : null),
     async install() {
       await prompt.prompt();
       installPrompt.set(null);

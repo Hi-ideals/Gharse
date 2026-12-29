@@ -4,6 +4,7 @@ import { Outlet } from 'react-router';
 import { setArea } from '../../api/delivery.js';
 import { meQuery, partnerQuery, useRefreshMine } from '../../api/mine.js';
 import { MenuList, MenuRow } from '../../components/MenuList.jsx';
+import { InstallRow } from '../../components/InstallPopup.jsx';
 import { PushRow } from '../../components/PushAlerts.jsx';
 import { Sheet } from '../../components/Sheet.jsx';
 import { showToast } from '../../components/toast.jsx';
@@ -49,6 +50,7 @@ export function PartnerAccountPage() {
         <PushRow />
         <MenuRow to="/delivery/help" Icon={MessageCircleQuestion}>Help</MenuRow>
         <MenuRow to="/delivery/password" Icon={KeyRound}>Change password</MenuRow>
+        <InstallRow />
         <MenuRow Icon={LogOut} disabled={isLeaving} onClick={logOut}>Log out</MenuRow>
       </MenuList>
       <Sheet isOpen={sheet.isOpen} onClose={sheet.close} title="Where do you deliver? 📍">

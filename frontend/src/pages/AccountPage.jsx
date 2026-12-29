@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { Bell, Bike, Download, KeyRound, LogOut, MapPin, MessageCircleQuestion } from 'lucide-react';
+import { Bell, Bike, KeyRound, LogOut, MapPin, MessageCircleQuestion } from 'lucide-react';
 import { meQuery } from '../api/mine.js';
 import { MenuList, MenuRow } from '../components/MenuList.jsx';
+import { InstallRow } from '../components/InstallPopup.jsx';
 import { PushRow } from '../components/PushAlerts.jsx';
 import { MealPicture } from '../components/MealPicture.jsx';
 import { Button } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useInstall } from '../hooks/device.js';
 import { useLogout } from '../hooks/useLogout.js';
 import { useTitle } from '../hooks/useTitle.js';
 
@@ -56,7 +56,6 @@ const Welcome = () => (
 
 function Menu() {
   const { user } = useAuth();
-  const { mode, install } = useInstall();
   const [logOut, isLeaving] = useLogout();
   return (
     <div className="m-4 md:mx-0">
@@ -66,7 +65,7 @@ function Menu() {
         {user && <PushRow />}
         {user && <MenuRow to="/help" Icon={MessageCircleQuestion}>Help</MenuRow>}
         {user && <MenuRow to="/account/password" Icon={KeyRound}>Change password</MenuRow>}
-        {mode === 'prompt' && <MenuRow Icon={Download} onClick={install}>Install the app</MenuRow>}
+        <InstallRow />
         {!user && <MenuRow to="/register?as=delivery" Icon={Bike}>Deliver with us</MenuRow>}
         {user && <MenuRow Icon={LogOut} onClick={logOut} disabled={isLeaving}>Log out</MenuRow>}
       </MenuList>

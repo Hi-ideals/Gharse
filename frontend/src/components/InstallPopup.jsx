@@ -1,8 +1,9 @@
-import { Share, SquarePlus } from 'lucide-react';
+import { Download, EllipsisVertical, Share, SquarePlus } from 'lucide-react';
 import { useEffect } from 'react';
 import { useInstall } from '../hooks/device.js';
 import { useSheet } from '../hooks/useSheet.js';
 import { createSavedStore } from '../utils/store.js';
+import { MenuRow } from './MenuList.jsx';
 import { Sheet } from './Sheet.jsx';
 import { Button } from './ui.jsx';
 
@@ -23,7 +24,7 @@ const PERKS = [
  * "Maybe later". It shows only where installing is possible and the app is not installed yet.
  */
 export function InstallPopup() {
-  const { mode, install } = useInstall();
+  const { mode, help, install } = useInstall();
   const showAt = Number(nextShow.use()) || 0;
   const sheet = useSheet('install-app');
 
@@ -60,7 +61,15 @@ export function InstallPopup() {
           </li>
         ))}
       </ul>
-      {mode === 'ios' ? (
+      {help === 'menu' && (
+        <div className="mt-5 rounded-2xl bg-wood-50 p-4 text-lg leading-relaxed">
+          <p className="font-semibold">To add it to your phone:</p>
+          <p>1. Tap <EllipsisVertical className="inline size-5 align-text-bottom" aria-label="the menu" /> at the top right of your browser.</p>
+          <p>2. Choose <SquarePlus className="inline size-5 align-text-bottom" aria-hidden="true" /> “Install app” or “Add to Home screen”.</p>
+          <Button className="mt-4 w-full" onClick={sheet.close}>Got it</Button>
+        </div>
+      )}
+      {help === 'menu' ? null : help === 'ios' ? (
         <div className="mt-5 rounded-2xl bg-wood-50 p-4 text-lg leading-relaxed">
           <p className="font-semibold">To add it on iPhone:</p>
           <p>1. Tap <Share className="inline size-5 align-text-bottom" aria-label="Share" /> Share at the bottom of Safari.</p>
@@ -75,4 +84,12 @@ export function InstallPopup() {
       )}
     </Sheet>
   );
+}
+
+/** "Install the app" in account menus, on every phone browser where the app is not installed yet. */
+export function InstallRow() {
+  const { mode, help, install } = useInstall();
+  const sheet = useSheet('install-app');
+  if (!help) return null;
+  return <MenuRow Icon={Download} onClick={mode === 'prompt' ? install : sheet.open}>Install the app</MenuRow>;
 }
