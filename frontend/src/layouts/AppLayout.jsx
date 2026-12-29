@@ -29,6 +29,7 @@ const MODES = {
       { to: '/seller/orders', label: 'Orders', Icon: ReceiptText },
       { to: '/seller/food', label: 'Food', Icon: CookingPot },
       { to: '/seller/earnings', label: 'Earnings', Icon: IndianRupee },
+      { to: '/seller/profile', label: 'Account', Icon: UserRound },
     ],
   },
   delivery: {

@@ -127,6 +127,8 @@ const router = createBrowserRouter([
                       { path: 'orders/:id', handle: full, lazy: page(sellerOrders, 'SellerOrderPage') },
                       { path: 'earnings', lazy: page(earnings, 'EarningsPage') },
                       { path: 'account', handle: full, lazy: page(earnings, 'AccountDetailsPage') },
+                      // The same account page, kept inside seller mode so the seller tabs stay.
+                      { path: 'profile', lazy: page(() => import('./pages/AccountPage.jsx'), 'AccountPage') },
                     ],
                   },
                 ],
