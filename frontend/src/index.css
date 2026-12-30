@@ -350,3 +350,13 @@
 }
 @keyframes loading-bar-show { from { opacity: 0; } }
 @keyframes loading-bar-run { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* Search boxes: the food word in the hint slides up, and the box lifts and glows when tapped. */
+.rolling-word { display: inline-block; animation: rolling-word 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes rolling-word { from { opacity: 0; transform: translateY(70%); } }
+.search-glow { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s; }
+.search-glow:focus-within, a.search-glow:hover, a.search-glow:active {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgb(242 85 0 / 0.22), 0 14px 30px -12px rgb(242 85 0 / 0.55);
+}
+@media (prefers-reduced-motion: reduce) { .search-glow:focus-within, a.search-glow:hover { transform: none; } }

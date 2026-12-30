@@ -12,6 +12,7 @@ import { MealPicture } from '../components/MealPicture.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 import { SoldOutFood } from '../components/SoldOutFood.jsx';
 import { SearchField } from '../components/SearchField.jsx';
+import { RollingHint } from '../components/RollingHint.jsx';
 import { Button, LoadError, Notice, Skeleton } from '../components/ui.jsx';
 import { Logo } from '../layouts/Logo.jsx';
 import { NotificationBell } from '../layouts/NotificationBell.jsx';
@@ -125,8 +126,8 @@ function PhoneHero() {
         <Tagline className={`mt-1 text-[clamp(2.1rem,10.4vw,2.9rem)] ${hasPhoto ? '' : 'max-w-60'}`} />
         {/* A photo goes under the words, whole: beside them it would cover them. */}
         <MealPicture photoClass="mt-3 w-full" drawingClass={null} steam />
-        <Link to="/browse?focus=1" viewTransition className="tap mt-4 flex h-13 items-center gap-3 rounded-2xl bg-white px-4 text-lg text-muted">
-          <Search className="size-5" aria-hidden="true" /> Search dosa, biryani, a kitchen…
+        <Link to="/browse?focus=1" viewTransition aria-label="Search dosa, biryani, a kitchen" className="search-glow tap mt-4 flex h-13 items-center gap-3 rounded-2xl bg-white px-4 text-lg text-muted">
+          <Search className="size-5 shrink-0" aria-hidden="true" /> <RollingHint className="min-w-0 flex-1" />
         </Link>
       </div>
     </header>
@@ -143,7 +144,7 @@ function DesktopHero({ onSearch }) {
             Cooks in your neighbourhood post the food they are making. Pick a day, order ahead, and it comes to your door.
           </p>
           <div className="hero-rise" style={{ '--i': 4 }}>
-            <SearchField value="" onSearch={(q) => q && onSearch(q)} className="mt-8 max-w-lg" />
+            <SearchField rolling value="" onSearch={(q) => q && onSearch(q)} className="mt-8 max-w-lg" />
           </div>
         </div>
         <MealPicture photoClass="hero-plate mx-auto w-full max-w-xl" drawingClass="hero-plate w-[115%]" steam />
