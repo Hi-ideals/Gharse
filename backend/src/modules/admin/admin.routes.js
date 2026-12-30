@@ -18,6 +18,7 @@ import { sendDocument } from '../../utils/send-document.js';
 import { documentParams } from '../delivery/application.schemas.js';
 import { getApplicationForAdmin, readDocument } from '../delivery/application.service.js';
 import { getDashboard, getReport } from './reports.service.js';
+import { getAnalytics } from '../analytics/analytics.service.js';
 import { getEarnings } from './earnings-report.service.js';
 import { adminReviewsRouter } from '../reviews/reviews.routes.js';
 
@@ -37,6 +38,11 @@ adminRouter.get('/dashboard', async (req, res) => {
 
 adminRouter.get('/reports', validate({ query: schemas.reportQuery }), async (req, res) => {
   res.json({ data: await getReport(req.valid.query) });
+});
+
+/** Visits, installs and how many visitors went on to order. */
+adminRouter.get('/analytics', validate({ query: schemas.reportQuery }), async (req, res) => {
+  res.json({ data: await getAnalytics(req.valid.query) });
 });
 
 /** Commission, and what sellers and delivery partners earned, paid and still to be paid. */

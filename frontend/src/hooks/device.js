@@ -21,7 +21,7 @@ window.addEventListener('beforeinstallprompt', (event) => {
 });
 window.addEventListener('appinstalled', () => installPrompt.set(null));
 
-const isInstalled = () =>
+export const isInstalled = () =>
   window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 

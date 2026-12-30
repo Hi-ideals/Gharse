@@ -7,11 +7,13 @@ import { useAuth } from './context/AuthContext.jsx';
 import { AppLayout } from './layouts/AppLayout.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { homeFor } from './utils/areas.js';
+import { usePageVisits } from './utils/visits.js';
 
 // A page that was opened directly always has the key 'default', so its path is used instead.
 const scrollKey = ({ key, pathname }) => (key === 'default' ? pathname : key);
 
 function Root() {
+  usePageVisits();
   return (
     <>
       <Outlet />
@@ -195,6 +197,7 @@ const router = createBrowserRouter([
               { path: 'earnings', lazy: page(() => import('./pages/admin/EarningsPage.jsx'), 'EarningsPage') },
               { path: 'reviews', lazy: page(() => import('./pages/admin/ReviewsPage.jsx'), 'ReviewsPage') },
               { path: 'reports', lazy: page(() => import('./pages/admin/ReportsPage.jsx'), 'ReportsPage') },
+              { path: 'analytics', lazy: page(() => import('./pages/admin/AnalyticsPage.jsx'), 'AnalyticsPage') },
               { path: 'settings', lazy: page(() => import('./pages/admin/SettingsPage.jsx'), 'SettingsPage') },
               { path: 'notifications', handle: full, lazy: page(notifications, 'NotificationsPage') },
               { path: 'password', handle: full, lazy: page(password, 'PasswordPage') },

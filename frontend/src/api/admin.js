@@ -13,6 +13,8 @@ export const listQuery = (name, params) => pagedQuery(['mine', 'admin', name], `
 
 export const dashboardQuery = () => admin(['dashboard'], '/dashboard', undefined, { refetchInterval: 60_000 });
 export const reportQuery = (range) => admin(['report', range], withQuery('/reports', range));
+/** Visits, installs and how visitors went on to order. */
+export const analyticsQuery = (range) => admin(['analytics', range], withQuery('/analytics', range));
 /** Commission and what sellers and partners earned. No dates means all time. */
 export const earningsQuery = (range) => admin(['earnings', range], withQuery('/earnings', range));
 export const settingsQuery = () => admin(['settings'], '/settings', (data) => data.settings);

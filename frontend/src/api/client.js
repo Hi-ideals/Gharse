@@ -21,6 +21,8 @@ let refreshing = null;
 let onSignedOut = () => {};
 
 export const setAccessToken = (token) => { accessToken = token; };
+/** For the visit counter, which sends on its own. */
+export const currentAccessToken = () => accessToken;
 export const setSignedOutHandler = (handler) => { onSignedOut = handler; };
 
 /** `as: 'blob'` returns a file, such as a private document, instead of JSON. */

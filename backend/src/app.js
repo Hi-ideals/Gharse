@@ -6,6 +6,7 @@ import { query } from './config/db.js';
 import { env, uploadDir } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { createApiLimiter } from './middleware/rate-limit.js';
+import { analyticsRouter } from './modules/analytics/analytics.routes.js';
 import { addressesRouter } from './modules/addresses/addresses.routes.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
@@ -48,6 +49,7 @@ export function createApp() {
 
   app.use('/api/v1/auth', createAuthRouter());
   app.use('/api/v1/home', homeRouter);
+  app.use('/api/v1/track', analyticsRouter);
   app.use('/api/v1/sellers', sellersRouter);
   app.use('/api/v1/listings', listingsRouter);
   app.use('/api/v1/addresses', addressesRouter);

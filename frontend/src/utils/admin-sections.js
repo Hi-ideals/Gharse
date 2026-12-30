@@ -1,5 +1,5 @@
 import {
-  Bike, ChartColumn, CookingPot, CreditCard, Gauge, HandCoins, ImageUp, IndianRupee, MessageCircleQuestion, ReceiptText, RotateCcw, Settings, Star, Users,
+  Activity, Bike, ChartColumn, CookingPot, CreditCard, Gauge, HandCoins, ImageUp, IndianRupee, MessageCircleQuestion, ReceiptText, RotateCcw, Settings, Star, Users,
 } from 'lucide-react';
 
 export const ADMIN_SECTIONS = [
@@ -15,6 +15,7 @@ export const ADMIN_SECTIONS = [
   { to: '/admin/complaints', label: 'Complaints', Icon: MessageCircleQuestion },
   { to: '/admin/reviews', label: 'Reviews', Icon: Star },
   { to: '/admin/reports', label: 'Reports', Icon: ChartColumn },
+  { to: '/admin/analytics', label: 'Analytics', Icon: Activity },
   { to: '/admin/home-page', label: 'Home page photos', Icon: ImageUp },
   { to: '/admin/settings', label: 'Settings', Icon: Settings },
 ];
