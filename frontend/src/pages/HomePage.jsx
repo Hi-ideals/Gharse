@@ -119,13 +119,13 @@ function PhoneHero() {
   const hasPhoto = Boolean(useQuery(homeQuery()).data?.heroImage);
   return (
     <header className="safe-top relative overflow-hidden rounded-b-4xl border-b-4 border-gold-400 bg-wood-800 px-4 pb-22 text-white">
-      <MealPicture photoClass={null} drawingClass="absolute -right-24 top-20 w-64" steam />
+      <MealPicture photoClass={null} drawingClass="hero-parallax absolute -right-24 top-20 w-64" steam />
       <div className="relative">
         <div className="flex items-center justify-between pt-2"><Logo /><div className="flex items-center"><DeliverTo /><NotificationBell /></div></div>
         <p className="mt-4 text-lg">{user ? `Namaste, ${firstName(user.fullName)} 🙏` : 'Namaste 🙏'}</p>
-        <Tagline className={`mt-1 text-[clamp(2.1rem,10.4vw,2.9rem)] ${hasPhoto ? '' : 'max-w-60'}`} />
+        <Tagline className={`hero-lift mt-1 text-[clamp(2.1rem,10.4vw,2.9rem)] ${hasPhoto ? '' : 'max-w-60'}`} />
         {/* A photo goes under the words, whole: beside them it would cover them. */}
-        <MealPicture photoClass="mt-3 w-full" drawingClass={null} steam />
+        <MealPicture photoClass="hero-parallax mt-3 w-full" drawingClass={null} steam />
         <Link to="/browse?focus=1" viewTransition aria-label="Search dosa, biryani, a kitchen" className="search-glow tap mt-4 flex h-13 items-center gap-3 rounded-2xl bg-white px-4 text-lg text-muted">
           <Search className="size-5 shrink-0" aria-hidden="true" /> <RollingHint className="min-w-0 flex-1" />
         </Link>
@@ -139,7 +139,7 @@ function DesktopHero({ onSearch }) {
     <section className="overflow-hidden border-b-4 border-gold-400 bg-wood-800 text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-[1.05fr_1fr] items-center gap-8 px-6 pb-28 pt-12">
         <div>
-          <Tagline className="text-5xl lg:text-7xl" />
+          <Tagline className="hero-lift text-5xl lg:text-7xl" />
           <p className="hero-rise mt-5 max-w-lg text-xl text-wood-100" style={{ '--i': 3 }}>
             Cooks in your neighbourhood post the food they are making. Pick a day, order ahead, and it comes to your door.
           </p>
@@ -147,7 +147,10 @@ function DesktopHero({ onSearch }) {
             <SearchField rolling value="" onSearch={(q) => q && onSearch(q)} className="mt-8 max-w-lg" />
           </div>
         </div>
-        <MealPicture photoClass="hero-plate mx-auto w-full max-w-xl" drawingClass="hero-plate w-[115%]" steam />
+        {/* The plate moves slower than the page while scrolling, which gives a feeling of depth. */}
+        <div className="hero-parallax">
+          <MealPicture photoClass="hero-plate mx-auto w-full max-w-xl" drawingClass="hero-plate w-[115%]" steam />
+        </div>
       </div>
     </section>
   );

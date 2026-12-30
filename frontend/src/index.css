@@ -360,3 +360,32 @@
   box-shadow: 0 0 0 4px rgb(242 85 0 / 0.22), 0 14px 30px -12px rgb(242 85 0 / 0.55);
 }
 @media (prefers-reduced-motion: reduce) { .search-glow:focus-within, a.search-glow:hover { transform: none; } }
+
+/* Home page plate: while the page scrolls up, it moves down a little, shrinks and fades, so it
+   seems to sit deeper than the words. Browsers without scroll-linked animation keep it still. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-parallax { animation: hero-parallax linear both; animation-timeline: scroll(root); animation-range: 0 650px; }
+    /* The headline goes the other way: up faster than the page, fading, so it sits in front. */
+    .hero-lift { animation: hero-lift linear both; animation-timeline: scroll(root); animation-range: 0 420px; }
+  }
+}
+@keyframes hero-parallax { to { transform: translateY(190px) scale(0.93); opacity: 0.3; } }
+@keyframes hero-lift { to { transform: translateY(-110px); opacity: 0; filter: blur(2px); } }
+@media (max-width: 767px) {
+  @keyframes hero-parallax { to { transform: translateY(110px) scale(0.95); opacity: 0.35; } }
+  @keyframes hero-lift { to { transform: translateY(-60px); opacity: 0.1; } }
+}
+
+/* Food cards rise into place: lower, smaller and tilted at first, settled once well in view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-card {
+      animation: rise-card linear both;
+      animation-timeline: view();
+      /* Done once a card is about half in view, so cards seen on opening the page look settled. */
+      animation-range: entry calc(var(--i, 0) * 8%) entry calc(55% + var(--i, 0) * 10%);
+    }
+  }
+}
+@keyframes rise-card { from { opacity: 0; transform: translateY(70px) scale(0.88) rotate(var(--tilt, -3deg)); } }

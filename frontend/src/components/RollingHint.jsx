@@ -11,8 +11,8 @@ export function RollingHint({ className = '' }) {
     return () => clearInterval(timer);
   }, []);
   return (
-    <span className={`pointer-events-none flex items-center overflow-hidden whitespace-nowrap text-lg text-muted ${className}`} aria-hidden="true">
-      Search&nbsp;<span key={index} className="rolling-word">{WORDS[index]}…</span>
+    <span className={`pointer-events-none flex items-center overflow-hidden whitespace-nowrap text-lg leading-none text-muted ${className}`} aria-hidden="true">
+      <span>Search&nbsp;</span><span key={index} className="rolling-word">{WORDS[index]}…</span>
     </span>
   );
 }

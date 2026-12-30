@@ -98,14 +98,24 @@ export function FoodRow({ listing }) {
 
 const GRID = 'grid gap-3 md:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:gap-6';
 
+// Browsers that link animation to scrolling get cards that rise as they come into view.
+const RISES = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
+
 export function FoodGrid({ listings }) {
-  const Item = useIsMobile() ? FoodRow : FoodCard;
-  // Each card slides in as it scrolls into view, one after another along a row.
+  const isMobile = useIsMobile();
+  const Item = isMobile ? FoodRow : FoodCard;
+  // Each card starts lower, smaller and tilted, and settles as it scrolls into view. Along a row
+  // they arrive one after another; phones show one card a row, so theirs only change tilt.
   return (
     <div className={GRID}>
-      {listings.map((listing, index) => (
-        <Reveal key={listing.id} index={index % 4} className="grid"><Item listing={listing} /></Reveal>
-      ))}
+      {listings.map((listing, index) => (RISES
+        ? (
+          <div key={listing.id} className="rise-card grid"
+            style={{ '--i': isMobile ? 0 : index % 4, '--tilt': index % 2 ? '3deg' : '-3deg' }}>
+            <Item listing={listing} />
+          </div>
+        )
+        : <Reveal key={listing.id} index={index % 4} className="grid"><Item listing={listing} /></Reveal>))}
     </div>
   );
 }
