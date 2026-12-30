@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import { id, paging, pincode } from '../../utils/schemas.js';
 
-// The platform is vegetarian only. The database type still knows the other values.
-const foodType = z.literal('VEG', 'Only vegetarian food can be sold here.');
+// Vegetarian or not. The database type also knows EGG, which is not offered.
+const FOOD_TYPES = ['VEG', 'NON_VEG'];
+const foodType = z.enum(FOOD_TYPES, 'Choose veg or non-veg.');
 const pricePaise = z
   .number()
   .int()
@@ -58,8 +59,10 @@ export const browseQuery = z.object({
   deliveryFrom: date.optional(),
   deliveryTo: date.optional(),
   sellerId: id.optional(),
+  // VEG shows only vegetarian food.
+  foodType: z.enum(FOOD_TYPES).optional(),
   sort: z.enum(['soonest', 'closing', 'newest', 'price_asc', 'price_desc']).default('soonest'),
   ...paging,
 });
 
-export const soldOutQuery = z.object({ deliverTo: pincode.optional() });
+export const soldOutQuery = z.object({ deliverTo: pincode.optional(), foodType: z.enum(FOOD_TYPES).optional() });

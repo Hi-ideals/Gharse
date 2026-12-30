@@ -7,7 +7,7 @@ import { formatDayTime, formatPrice } from '../utils/format.js';
 import { Countdown } from './Countdown.jsx';
 import { Reveal } from './Reveal.jsx';
 import { RatingBadge } from './Stars.jsx';
-import { Skeleton, VegMark } from './ui.jsx';
+import { FoodMark, Skeleton } from './ui.jsx';
 
 export function FoodPhoto({ image, size = 'thumb', alt = '', className = '', ...props }) {
   const [broken, setBroken] = useState(false);
@@ -54,7 +54,7 @@ export function FoodCard({ listing, className = '' }) {
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-2 text-xl">{listing.title}</h3>
-          <VegMark />
+          <FoodMark type={listing.foodType} />
         </div>
         <p className="mt-0.5 truncate text-muted">{listing.seller.kitchenName}, {listing.seller.city}</p>
         <RatingBadge rating={listing.rating} className="mt-1" />
@@ -81,7 +81,7 @@ export function FoodRow({ listing }) {
         <div className="flex min-w-0 flex-1 flex-col py-0.5">
           <div className="flex items-start justify-between gap-2">
             <h3 className="line-clamp-2 text-lg">{listing.title}</h3>
-            <VegMark />
+            <FoodMark type={listing.foodType} />
           </div>
           <p className="truncate text-sm text-muted">{listing.seller.kitchenName}</p>
           <RatingBadge rating={listing.rating} />

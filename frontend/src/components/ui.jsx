@@ -103,14 +103,21 @@ export function LoadError({ error, retry }) {
   );
 }
 
-/** The green square-and-dot that Indian food packets carry. All food here is vegetarian. */
-export function VegMark({ label = 'Veg', withLabel = false }) {
+/**
+ * The mark Indian food packets carry: a green square with a dot for vegetarian food,
+ * a red square with a triangle for non-vegetarian food.
+ */
+export function FoodMark({ type = 'VEG', withLabel = false, label, className = '' }) {
+  const isVeg = type !== 'NON_VEG';
+  const text = label ?? (isVeg ? 'Vegetarian' : 'Non-vegetarian');
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-600">
-      <span className="grid size-5 place-items-center rounded border-2 border-leaf-600 bg-white">
-        <span className="size-2 rounded-full bg-leaf-600" />
+    <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${isVeg ? 'text-leaf-600' : 'text-clay-600'} ${className}`} title={text}>
+      <span className={`grid size-5 shrink-0 place-items-center rounded border-2 bg-white ${isVeg ? 'border-leaf-600' : 'border-clay-600'}`} aria-hidden="true">
+        {isVeg
+          ? <span className="size-2 rounded-full bg-leaf-600" />
+          : <span className="size-0 border-x-[5px] border-b-[8px] border-x-transparent border-b-clay-600" />}
       </span>
-      <span className={withLabel ? '' : 'sr-only'}>{label}</span>
+      <span className={withLabel ? '' : 'sr-only'}>{text}</span>
     </span>
   );
 }

@@ -40,6 +40,7 @@ export async function browseListings({ sort, page, pageSize, ...filters }) {
   filter(filters.deliveryFrom, (p) => `l.delivery_date >= ${p}`);
   filter(filters.deliveryTo, (p) => `l.delivery_date <= ${p}`);
   filter(filters.sellerId, (p) => `l.seller_id = ${p}`);
+  filter(filters.foodType, (p) => `l.food_type = ${p}`);
 
   const from = `${LISTING_FROM} WHERE ${where.join(' AND ')}`;
   const limit = `LIMIT $${values.length + 1} OFFSET $${values.length + 2}`;

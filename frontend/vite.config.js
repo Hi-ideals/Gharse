@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => {
           id: '/',
           name: 'Gharse',
           short_name: 'Gharse',
-          description: 'Pre-order vegetarian home-cooked food from kitchens near you.',
+          description: 'Pre-order home-cooked food from kitchens near you.',
           lang: 'en-IN',
           start_url: '/',
           scope: '/',

@@ -4,7 +4,7 @@ import { useChange } from '../../api/mine.js';
 import { AdminList, ListTools, ReasonForm, Two } from '../../components/admin.jsx';
 import { FoodPhoto } from '../../components/FoodCard.jsx';
 import { Sheet } from '../../components/Sheet.jsx';
-import { Button, Chip, Pill } from '../../components/ui.jsx';
+import { Button, Chip, FoodMark, Pill } from '../../components/ui.jsx';
 import { useFilters } from '../../hooks/useFilters.js';
 import { useSheet } from '../../hooks/useSheet.js';
 import { useTitle } from '../../hooks/useTitle.js';
@@ -21,6 +21,7 @@ function State({ food }) {
 const Dish = ({ food }) => (
   <span className="flex items-center gap-3">
     <FoodPhoto image={food.thumbUrl && { thumbUrl: food.thumbUrl }} className="size-14 shrink-0 rounded-xl text-2xl!" />
+    <FoodMark type={food.foodType} />
     <span className="min-w-0"><Two top={food.title} bottom={`${food.kitchenName}, ${food.city}`} /></span>
   </span>
 );

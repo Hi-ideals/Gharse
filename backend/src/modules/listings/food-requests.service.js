@@ -37,7 +37,7 @@ export async function listOwnRequests(customerId) {
  * Dishes that are on sale again right now are left out. Without `sellerId`, from every
  * kitchen, and `deliverTo` keeps only kitchens that deliver to that PIN code.
  */
-export async function listPastFood({ sellerId = null, deliverTo = null } = {}) {
+export async function listPastFood({ sellerId = null, deliverTo = null, foodType = null } = {}) {
   const { rows } = await query(
     `SELECT * FROM (
        SELECT DISTINCT ON (l.seller_id, lower(l.title)) ${LISTING_SELECT.replace('SELECT', '')}
@@ -46,12 +46,13 @@ export async function listPastFood({ sellerId = null, deliverTo = null } = {}) {
          AND l.created_at > now() - make_interval(days => $2)
          AND ($3::text IS NULL OR NOT (SELECT same_pin_area_only FROM platform_settings)
            OR left(s.pincode, 3) = left($3, 3))
+         AND ($4::food_type IS NULL OR l.food_type = $4)
          AND NOT EXISTS (
            SELECT 1 FROM listings same WHERE same.seller_id = l.seller_id AND lower(same.title) = lower(l.title)
              AND same.status = 'PUBLISHED' AND same.order_deadline > now() AND same.quantity_available > 0)
        ORDER BY l.seller_id, lower(l.title), l.created_at DESC
      ) latest ORDER BY created_at DESC LIMIT 24`,
-    [sellerId, RECENT_DAYS, deliverTo],
+    [sellerId, RECENT_DAYS, deliverTo, foodType],
   );
   return rows.map(toPublicListing);
 }

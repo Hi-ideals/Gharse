@@ -10,7 +10,7 @@ import { AddressForm } from '../../components/AddressForm.jsx';
 import { FoodPhoto } from '../../components/FoodCard.jsx';
 import { QuantityPicker } from '../../components/QuantityPicker.jsx';
 import { Sheet } from '../../components/Sheet.jsx';
-import { Bill, Button, Card, FormError, LoadError, Notice, Skeleton } from '../../components/ui.jsx';
+import { Bill, Button, Card, FoodMark, FormError, LoadError, Notice, Skeleton } from '../../components/ui.jsx';
 import { usePay } from '../../hooks/usePay.js';
 import { useSheet } from '../../hooks/useSheet.js';
 import { useTitle } from '../../hooks/useTitle.js';
@@ -103,7 +103,7 @@ function Checkout({ listing, addresses, isBulk }) {
         <Card className="flex gap-4">
           <FoodPhoto image={listing.images[0]} className="size-24 shrink-0 rounded-2xl" />
           <div className="min-w-0 flex-1">
-            <h2 className="line-clamp-2 text-xl">{listing.title}</h2>
+            <h2 className="flex items-start gap-2 text-xl"><FoodMark type={listing.foodType} className="mt-1" /><span className="line-clamp-2">{listing.title}</span></h2>
             <p className="truncate text-muted">{listing.seller.kitchenName}</p>
             <div className="mt-2 flex items-center justify-between gap-2">
               <span className="font-semibold">{formatPrice(listing.pricePaise)} each</span>

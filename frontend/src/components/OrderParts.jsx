@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { formatMoment } from '../utils/format.js';
 import { statusOf, stepsOf, VEHICLES } from '../utils/orders.js';
 import { FoodPhoto } from './FoodCard.jsx';
-import { Card, Pill } from './ui.jsx';
+import { Card, FoodMark, Pill } from './ui.jsx';
 
 /** A seller sees a paid order as new, because it is their turn now. */
 export function StatusPill({ status, forSeller = false, pickup = false }) {
@@ -22,7 +22,7 @@ export function OrderRow({ order, to, note, amount, forSeller, badge = null }) {
     <Link to={to} viewTransition className="tap flex gap-3.5 rounded-3xl bg-white p-3 shadow-card">
       <FoodPhoto image={photoOf(order)} className="size-24 shrink-0 rounded-2xl" />
       <div className="flex min-w-0 flex-1 flex-col py-0.5">
-        <h3 className="line-clamp-2 text-lg">{order.food.title} × {order.quantity}</h3>
+        <h3 className="flex items-start gap-2 text-lg"><FoodMark type={order.food.foodType} className="mt-1" /><span className="line-clamp-2">{order.food.title} × {order.quantity}</span></h3>
         <p className="truncate text-sm text-muted">{note}</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
           <span className="flex min-w-0 flex-wrap items-center gap-1.5">

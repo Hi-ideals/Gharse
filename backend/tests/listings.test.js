@@ -270,13 +270,19 @@ test('closing hides food and reopening shows it; only drafts are deleted', async
   assert.equal((await post(`${path}/publish`, {}, seller.token)).body.error.code, 'LISTING_REMOVED');
 });
 
-test('only vegetarian food can be listed', async () => {
+test('food is veg or non-veg, and browsing can show only veg', async () => {
   const cook = await newSeller();
-  for (const foodType of ['EGG', 'NON_VEG']) {
-    const res = await post(BASE, food({ foodType }), cook.token);
-    assert.equal(res.status, 400);
-    assert.equal(res.body.error.details[0].field, 'foodType');
-  }
+  const egg = await post(BASE, food({ foodType: 'EGG' }), cook.token);
+  assert.equal(egg.status, 400);
+  assert.equal(egg.body.error.details[0].field, 'foodType');
+  await published(cook, { title: 'Veg Pulao' });
+  const chicken = await published(cook, { title: 'Chicken Curry', foodType: 'NON_VEG' });
+  assert.equal(chicken.foodType, 'NON_VEG');
+  const titles = async (params = {}) =>
+    (await get(`/listings?${new URLSearchParams({ sellerId: cook.id, sort: 'newest', ...params })}`)).body.data.listings.map((l) => l.title);
+  assert.deepEqual(await titles(), ['Chicken Curry', 'Veg Pulao']);
+  assert.deepEqual(await titles({ foodType: 'VEG' }), ['Veg Pulao']);
+  assert.equal((await get('/listings?foodType=EGG')).status, 400);
 });
 
 test('browse searches, filters, sorts and pages', async () => {

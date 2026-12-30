@@ -8,7 +8,7 @@ import { kitchenQuery, publishListing, saveListing, savePhotos } from '../../api
 import { DayStrip } from '../../components/DayStrip.jsx';
 import { PHOTO_RULES, PhotoButton } from '../../components/PhotoButton.jsx';
 import { showToast } from '../../components/toast.jsx';
-import { Button, Card, Chip, Field, FormError } from '../../components/ui.jsx';
+import { Button, Card, Chip, Field, FoodMark, FormError } from '../../components/ui.jsx';
 import { useForm } from '../../hooks/useForm.js';
 import { usePreview } from '../../hooks/usePreview.js';
 import { addDays, dayFromNow, formatPrice, fromIndiaTime, toIndiaTime } from '../../utils/format.js';
@@ -28,6 +28,8 @@ function startValues(source, isCopy) {
   return {
     title: source?.title ?? '',
     description: source?.description ?? '',
+    // New food starts as veg; the seller changes it when it is not.
+    foodType: source?.foodType === 'NON_VEG' ? 'NON_VEG' : 'VEG',
     categoryId: source?.categoryId ?? null,
     offersDelivery: source?.offersDelivery ?? true,
     offersPickup: source?.offersPickup ?? false,
@@ -66,7 +68,7 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
       let saved = await saveListing(savedId.current, {
         title: values.title,
         description: values.description,
-        foodType: 'VEG',
+        foodType: values.foodType,
         categoryId: values.categoryId,
         offersDelivery: values.offersDelivery,
         offersPickup: values.offersPickup,
@@ -107,6 +109,7 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
         <Field label="What are you cooking?" maxLength={100} placeholder="Masala Dosa with Chutney" autoCapitalize="words" {...form.field('title')} />
         <Field label="Tell people about it" multiline maxLength={2000} placeholder="What is in it, how spicy it is, how it is packed…" {...form.field('description')} />
         <Categories value={values.categoryId} onChange={(id) => set('categoryId', id)} />
+        <FoodTypeChoice value={values.foodType} onChange={(type) => set('foodType', type)} error={form.error('foodType')} locked={hasOrders} />
       </Card>
 
       <Card>
@@ -232,6 +235,37 @@ function Photo({ photo, onPick, onRemove, className = '', children }) {
         <span className="grid size-7 place-items-center rounded-full bg-ink text-white"><X className="size-4" aria-hidden="true" /></span>
       </button>
     </div>
+  );
+}
+
+const FOOD_TYPES = [
+  ['VEG', 'Veg', 'No meat, fish or egg'],
+  ['NON_VEG', 'Non-veg', 'Has meat, fish or egg'],
+];
+
+/** Veg or non-veg. Customers see the green or red mark, and can show only veg food. */
+function FoodTypeChoice({ value, onChange, error, locked }) {
+  return (
+    <fieldset disabled={locked} className="min-w-0 disabled:opacity-60">
+      <legend className="mb-2 font-semibold">Veg or non-veg?</legend>
+      <div className="grid grid-cols-2 gap-3">
+        {FOOD_TYPES.map(([type, label, note]) => {
+          const isVeg = type === 'VEG';
+          return (
+            <label key={type} className={`tap flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-line p-3 has-focus-visible:outline-3 has-focus-visible:outline-clay-500 ${isVeg ? 'has-checked:border-leaf-600 has-checked:bg-leaf-50' : 'has-checked:border-clay-600 has-checked:bg-clay-50'}`}>
+              <input type="radio" name="foodType" value={type} className="sr-only" checked={value === type} onChange={() => onChange(type)} />
+              <FoodMark type={type} />
+              <span className="min-w-0 leading-tight">
+                <span className={`block font-display text-lg font-bold ${isVeg ? 'text-leaf-700' : 'text-clay-600'}`}>{label} {value === type && '✓'}</span>
+                <span className="text-sm text-muted">{note}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+      {error && <p className="mt-1.5 text-sm font-medium text-clay-600">{error}</p>}
+      {locked && <p className="mt-1.5 text-sm text-muted">Customers have ordered already, so this cannot change.</p>}
+    </fieldset>
   );
 }
 

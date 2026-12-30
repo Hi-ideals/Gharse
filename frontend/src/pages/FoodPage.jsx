@@ -10,7 +10,7 @@ import { askedText, WantButton } from '../components/WantButton.jsx';
 import { Countdown } from '../components/Countdown.jsx';
 import { QuantityPicker } from '../components/QuantityPicker.jsx';
 import { showToast } from '../components/toast.jsx';
-import { Button, LoadError, Notice, Skeleton, VegMark } from '../components/ui.jsx';
+import { Button, FoodMark, LoadError, Notice, Skeleton } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTitle } from '../hooks/useTitle.js';
 import { useGoBack } from '../layouts/ScreenBar.jsx';
@@ -39,7 +39,7 @@ function Food({ listing }) {
     <article className="md:mx-auto md:grid md:max-w-6xl md:grid-cols-2 md:items-start md:gap-12 md:px-6 md:pt-10">
       <Gallery listing={listing} />
       <div className="relative -mt-7 rounded-t-4xl bg-wood-50 px-5 pt-6 md:mt-0 md:p-0">
-        <VegMark label="Vegetarian" withLabel />
+        <FoodMark type={listing.foodType} withLabel />
         <div className="mt-1.5 flex items-start justify-between gap-4">
           <h1 className="text-3xl md:text-5xl">{listing.title}</h1>
           <p className="font-display text-3xl font-bold leading-tight text-wood-800 md:text-4xl">{formatPrice(listing.pricePaise)}</p>

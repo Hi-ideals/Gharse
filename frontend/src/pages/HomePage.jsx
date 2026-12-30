@@ -18,6 +18,7 @@ import { NotificationBell } from '../layouts/NotificationBell.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useIsMobile } from '../hooks/device.js';
 import { useTitle } from '../hooks/useTitle.js';
+import { keepVeg, useVegOnly, vegFilter, VegToggle } from '../components/VegToggle.jsx';
 import { firstName } from '../utils/format.js';
 
 export function HomePage() {
@@ -25,8 +26,9 @@ export function HomePage() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const deliverTo = useDeliveryPin();
-  const closing = useQuery(listingsQuery({ sort: 'closing', pageSize: 8, deliverTo }));
-  const newest = useQuery(listingsQuery({ sort: 'newest', pageSize: 12, deliverTo }));
+  const isVegOnly = useVegOnly();
+  const closing = useQuery(listingsQuery({ sort: 'closing', pageSize: 8, deliverTo, ...vegFilter(isVegOnly) }));
+  const newest = useQuery(listingsQuery({ sort: 'newest', pageSize: 12, deliverTo, ...vegFilter(isVegOnly) }));
   const browse = (params) => navigate(withQuery('/browse', params), { viewTransition: true });
 
   return (
@@ -35,7 +37,10 @@ export function HomePage() {
 
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-14 md:px-6">
         <section className="relative -mt-16 rounded-3xl bg-white p-4 shadow-card md:-mt-14 md:p-7">
-          <h2 className="text-xl md:text-2xl">When do you want to eat?</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl md:text-2xl">When do you want to eat?</h2>
+            <VegToggle />
+          </div>
           <DayStrip className="-mx-4 mt-3 scroll-px-4 px-4 md:-mx-7 md:scroll-px-7 md:px-7" onChange={(day) => browse({ day })} />
         </section>
 
@@ -44,7 +49,7 @@ export function HomePage() {
         <Reveal><Categories /></Reveal>
 
         {newest.isError && <LoadError error={newest.error} retry={newest.refetch} />}
-        {newest.data?.total === 0 && <NothingYet deliverTo={deliverTo} />}
+        {newest.data?.total === 0 && (isVegOnly ? <NoVegFood /> : <NothingYet deliverTo={deliverTo} />)}
 
         {(closing.isPending || closing.data?.total > 0) && (
           <section>
@@ -78,9 +83,16 @@ export function HomePage() {
   );
 }
 
+/** With only veg food on, and none of it on sale. */
+const NoVegFood = () => (
+  <Notice emoji="🥗" title="No veg food right now" action={<VegToggle />}>
+    Turn off “Veg only” to see all the food, or check back soon.
+  </Notice>
+);
+
 /** Sold-out food from every kitchen: customers ask for it, and hear when it is back. */
 function SoldOut({ deliverTo }) {
-  const { data: listings } = useQuery(soldOutQuery({ deliverTo }));
+  const listings = keepVeg(useQuery(soldOutQuery({ deliverTo })).data, useVegOnly());
   if (!listings?.length) return null;
   return (
     <section>
@@ -128,7 +140,7 @@ function DesktopHero({ onSearch }) {
         <div>
           <Tagline className="text-5xl lg:text-7xl" />
           <p className="hero-rise mt-5 max-w-lg text-xl text-wood-100" style={{ '--i': 3 }}>
-            Cooks in your neighbourhood post the vegetarian food they are making. Pick a day, order ahead, and it comes to your door.
+            Cooks in your neighbourhood post the food they are making. Pick a day, order ahead, and it comes to your door.
           </p>
           <div className="hero-rise" style={{ '--i': 4 }}>
             <SearchField value="" onSearch={(q) => q && onSearch(q)} className="mt-8 max-w-lg" />

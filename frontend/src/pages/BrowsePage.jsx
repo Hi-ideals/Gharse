@@ -13,6 +13,7 @@ import { Sheet } from '../components/Sheet.jsx';
 import { Button, Chip, LoadError, Notice } from '../components/ui.jsx';
 import { useSheet } from '../hooks/useSheet.js';
 import { useTitle } from '../hooks/useTitle.js';
+import { useVegOnly, vegFilter, VegToggle } from '../components/VegToggle.jsx';
 import { PRICES, SORTS } from '../utils/food.js';
 
 const KEYS = ['q', 'category', 'day', 'max', 'sort'];
@@ -28,9 +29,10 @@ export function BrowsePage() {
   const apply = (changes) =>
     navigate(withQuery('/browse', { ...filters, ...changes }), { replace: true, preventScrollReset: true });
 
+  const isVegOnly = useVegOnly();
   const food = useInfiniteQuery(browseQuery({
     q: filters.q, categoryId: filters.category, deliveryFrom: filters.day, deliveryTo: filters.day,
-    maxPricePaise: filters.max, sort: filters.sort, deliverTo,
+    maxPricePaise: filters.max, sort: filters.sort, deliverTo, ...vegFilter(isVegOnly),
   }));
   const home = useQuery({ ...homeQuery(), enabled: Boolean(filters.category) });
   const category = home.data?.categories.find(({ id }) => id === filters.category);
@@ -64,19 +66,22 @@ export function BrowsePage() {
         </aside>
 
         <section aria-label="Results">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+          <VegToggle />
           {filters.category && (
-            <Chip selected className="mb-4" onClick={() => apply({ category: '' })}
+            <Chip selected onClick={() => apply({ category: '' })}
               aria-label={`Stop showing only ${category?.name ?? 'this category'}`}>
               {category ? `${category.emoji} ${category.name}` : 'One category'} <X className="size-4" aria-hidden="true" />
             </Chip>
           )}
+          </div>
           {total > 0 && <p className="mb-3 text-muted" role="status">{total} {total === 1 ? 'dish' : 'dishes'} you can order</p>}
           {food.isPending && <FoodGridSkeleton count={6} />}
           {food.isError && !listings.length && <LoadError error={food.error} retry={food.refetch} />}
           {total === 0 && (
             <Notice emoji="🥄" title="Nothing matches"
               action={<Button variant="dark" onClick={() => navigate('/browse', { replace: true })}>Clear all filters</Button>}>
-              {filters.day ? 'Try another day, or choose “Any day”.' : 'Try another word or fewer filters.'}
+              {filters.day ? 'Try another day, or choose “Any day”.' : isVegOnly ? 'Try another word, or turn off “Veg only”.' : 'Try another word or fewer filters.'}
             </Notice>
           )}
           <FoodGrid listings={listings} />

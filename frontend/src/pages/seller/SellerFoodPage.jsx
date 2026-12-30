@@ -7,7 +7,7 @@ import { ownListingsQuery } from '../../api/seller.js';
 import { FoodPhoto } from '../../components/FoodCard.jsx';
 import { ListingPill } from '../../components/ListingPill.jsx';
 import { LoadMore } from '../../components/LoadMore.jsx';
-import { Button, Chip, LoadError, Notice, Pill, Skeleton } from '../../components/ui.jsx';
+import { Button, Chip, FoodMark, LoadError, Notice, Pill, Skeleton } from '../../components/ui.jsx';
 import { useTitle } from '../../hooks/useTitle.js';
 import { TabPage } from '../../layouts/Page.jsx';
 import { formatDayTime, formatPrice } from '../../utils/format.js';
@@ -37,7 +37,7 @@ export function SellerFoodPage() {
           <Link key={listing.id} to={`/seller/food/${listing.id}`} viewTransition className="tap flex gap-3.5 rounded-3xl bg-white p-3 shadow-card">
             <FoodPhoto image={listing.images[0]} className="size-24 shrink-0 rounded-2xl" />
             <div className="flex min-w-0 flex-1 flex-col py-0.5">
-              <h2 className="line-clamp-2 text-lg">{listing.title}</h2>
+              <h2 className="flex items-start gap-2 text-lg"><FoodMark type={listing.foodType} className="mt-1" /><span className="line-clamp-2">{listing.title}</span></h2>
               <p className="text-sm text-muted">
                 {formatDayTime(listing.deliveryDate, listing.deliveryTime)} · {listing.quantityTotal - listing.quantityAvailable} of {listing.quantityTotal} sold
               </p>

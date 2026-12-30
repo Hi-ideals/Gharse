@@ -4,6 +4,7 @@ import { FoodPhoto } from './FoodCard.jsx';
 import { askedText, WantButton } from './WantButton.jsx';
 import { BulkButton } from './BulkLink.jsx';
 import { RatingBadge } from './Stars.jsx';
+import { FoodMark } from './ui.jsx';
 
 /** Sold-out food with an "I want this again" button on each, so the kitchen knows what to cook again. */
 export function SoldOutFood({ listings, showKitchen = false }) {
@@ -17,7 +18,7 @@ export function SoldOutFood({ listings, showKitchen = false }) {
           </Link>
           <div className="flex min-w-0 flex-1 flex-col gap-2 md:px-4 md:pb-4">
             <div className="min-w-0">
-              <Link to={`/food/${listing.id}`} viewTransition><h3 className="line-clamp-2 text-lg leading-tight">{listing.title}</h3></Link>
+              <Link to={`/food/${listing.id}`} viewTransition className="flex items-start gap-2"><FoodMark type={listing.foodType} /><h3 className="line-clamp-2 text-lg leading-tight">{listing.title}</h3></Link>
               {showKitchen && (
                 <Link to={`/kitchen/${listing.seller.id}`} viewTransition className="block truncate text-sm font-semibold text-wood-700 underline-offset-2 hover:underline">
                   {listing.seller.kitchenName}

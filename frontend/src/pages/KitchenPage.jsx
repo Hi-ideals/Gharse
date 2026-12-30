@@ -7,6 +7,7 @@ import { SoldOutFood } from '../components/SoldOutFood.jsx';
 import { FoodGrid, FoodGridSkeleton } from '../components/FoodCard.jsx';
 import { Button, LoadError, Notice, Skeleton } from '../components/ui.jsx';
 import { useTitle } from '../hooks/useTitle.js';
+import { keepVeg, useVegOnly, vegFilter, VegToggle } from '../components/VegToggle.jsx';
 import { ScreenBar } from '../layouts/ScreenBar.jsx';
 
 const since = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' });
@@ -57,14 +58,18 @@ function Intro({ seller }) {
 }
 
 function Menu({ sellerId }) {
-  const food = useInfiniteQuery(browseQuery({ sellerId }));
+  const isVegOnly = useVegOnly();
+  const food = useInfiniteQuery(browseQuery({ sellerId, ...vegFilter(isVegOnly) }));
   const listings = food.data?.pages.flatMap((page) => page.listings) ?? [];
   return (
     <section className="mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-10">
-      <h2 className="mb-3 text-xl md:mb-5 md:text-3xl">On the menu</h2>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 md:mb-5">
+        <h2 className="text-xl md:text-3xl">On the menu</h2>
+        <VegToggle />
+      </div>
       {food.isPending && <FoodGridSkeleton />}
       {food.isError && !listings.length && <LoadError error={food.error} retry={food.refetch} />}
-      {food.isSuccess && !listings.length && <Notice emoji="😴" title="Nothing cooking right now">Check back in a day or two.</Notice>}
+      {food.isSuccess && !listings.length && <Notice emoji="😴" title={isVegOnly ? 'No veg food right now' : 'Nothing cooking right now'}>{isVegOnly ? 'Turn off “Veg only” to see all of this kitchen’s food.' : 'Check back in a day or two.'}</Notice>}
       <FoodGrid listings={listings} />
       {food.hasNextPage && (
         <Button variant="outline" className="mt-5 w-full md:w-auto" busy={food.isFetchingNextPage} onClick={() => food.fetchNextPage()}>Show more</Button>
@@ -77,7 +82,7 @@ function Menu({ sellerId }) {
 
 /** Sold-out food, so that customers can tell the cook what to make again. */
 function PastFood({ sellerId }) {
-  const { data: listings } = useQuery(pastFoodQuery(sellerId));
+  const listings = keepVeg(useQuery(pastFoodQuery(sellerId)).data, useVegOnly());
   if (!listings?.length) return null;
   return (
     <section className="mt-10">
