@@ -120,7 +120,7 @@ export function ConfirmButton({ children, confirm, onConfirm, ...props }) {
   const [sure, setSure] = useState(false);
   return (
     <Button variant="quiet" onClick={() => (sure ? onConfirm() : setSure(true))} onBlur={() => setSure(false)}
-      {...props} className={`text-clay-600! ${props.className ?? ''}`}>
+      {...props} className={`${props.variant ? '' : 'text-clay-600!'} ${props.className ?? ''}`}>
       {sure ? confirm : children}
     </Button>
   );

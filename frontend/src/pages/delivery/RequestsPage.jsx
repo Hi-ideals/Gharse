@@ -68,7 +68,7 @@ function Request({ request, onAccept, isBusy, disabled }) {
       </div>
       <p className="mt-2 text-lg leading-snug">{request.title} × {request.quantity}</p>
       <div className="my-4"><Route pickup={request.pickup} drop={request.drop} /></div>
-      <ConfirmButton variant="primary" className="w-full text-wood-900!" busy={isBusy} disabled={disabled}
+      <ConfirmButton variant="primary" className="w-full" busy={isBusy} disabled={disabled}
         confirm="Tap again. You must deliver it."
         onConfirm={() => onAccept(request.orderId)}>
         Accept

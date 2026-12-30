@@ -33,9 +33,9 @@ export function EarningsPage() {
       {summary && (
         <>
           <section className="rounded-3xl bg-wood-800 p-6 text-white">
-            <p className="text-lg text-wood-100">Coming to you</p>
-            <p className="font-display text-5xl font-bold text-gold-300">{formatPrice(summary.duePaise)}</p>
-            <p className="mt-1 text-wood-100">Already sent: {formatPrice(summary.paidPaise)}</p>
+            <p className="text-lg">Coming to you</p>
+            <p className="font-display text-5xl font-bold">{formatPrice(summary.duePaise)}</p>
+            <p className="mt-1">Already sent: {formatPrice(summary.paidPaise)}</p>
           </section>
           <AccountCard />
           <div className="my-5 flex gap-2">

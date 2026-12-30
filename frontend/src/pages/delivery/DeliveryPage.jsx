@@ -96,7 +96,7 @@ function PickUp({ delivery }) {
   const change = useChange(pickUp, 'On your way! 🛵');
   if (delivery.orderStatus !== 'READY' || delivery.deliveryDate > dayFromNow(0)) return null;
   return (
-    <ConfirmButton variant="primary" className="w-full text-wood-900!" busy={change.isPending}
+    <ConfirmButton variant="primary" className="w-full" busy={change.isPending}
       confirm="Tap again if you have the food" onConfirm={() => change.mutate(delivery.orderId)}>I have the food</ConfirmButton>
   );
 }
