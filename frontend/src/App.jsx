@@ -1,6 +1,7 @@
-import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { Live } from './components/Live.jsx';
+import { Splash } from './components/Splash.jsx';
 import { Toaster } from './components/toast.jsx';
 import { Button, Notice } from './components/ui.jsx';
 import { useAuth } from './context/AuthContext.jsx';
@@ -12,10 +13,17 @@ import { usePageVisits } from './utils/visits.js';
 // A page that was opened directly always has the key 'default', so its path is used instead.
 const scrollKey = ({ key, pathname }) => (key === 'default' ? pathname : key);
 
+/** A thin bar along the top while the next page is on its way. */
+function LoadingBar() {
+  const { state } = useNavigation();
+  return state === 'idle' ? null : <div className="loading-bar" role="progressbar" aria-label="Loading the page" />;
+}
+
 function Root() {
   usePageVisits();
   return (
     <>
+      <LoadingBar />
       <Outlet />
       <Live />
       <Toaster />
@@ -86,7 +94,7 @@ const router = createBrowserRouter([
   {
     Component: Root,
     ErrorBoundary: Crash,
-    HydrateFallback: () => null,
+    HydrateFallback: Splash,
     children: [
       // A tapped phone alert, for any kind of account.
       { path: 'notification/:id', lazy: page(() => import('./pages/OpenNotificationPage.jsx'), 'OpenNotificationPage') },

@@ -256,3 +256,97 @@
   .steam, .confetti { display: none; }
   .tilt { transform: none !important; }
 }
+
+/* ---- Login, sign-up and password pages ---- */
+.auth-panel {
+  background:
+    radial-gradient(circle at 50% 70%, rgb(255 141 2 / 0.25), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgb(61 154 31 / 0.45), transparent 40%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--color-wood-800);
+}
+.auth-pop { animation: auth-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes auth-pop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } }
+.auth-rise { animation: rise-in 0.7s calc(0.25s + var(--i, 0) * 0.12s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.auth-plate { animation: plate-in 1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both, plate-float 6s 1.4s ease-in-out infinite; }
+
+/* Food going round the plate. The ring turns; each food turns back, so it stays upright. */
+.orbit { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1.5px dashed rgb(255 255 255 / 0.18); animation: auth-spin 36s linear infinite; }
+/* The plate and its ring fit the space left under the words, on short screens too. */
+.auth-stage { container-type: size; }
+.auth-stage .auth-plate { width: min(31rem, 86cqw, 140cqh); }
+.orbit-big { width: min(35rem, 100cqw, 112cqh); }
+.orbit-small { width: 13.5rem; animation-duration: 28s; }
+.orbit > span { position: absolute; left: 50%; top: 50%; transform: rotate(var(--a)) translateY(-50cqw) rotate(calc(-1 * var(--a))); }
+.orbit { container-type: inline-size; }
+.orbit > span > i {
+  display: grid; place-items: center; width: 2.9rem; aspect-ratio: 1; margin: -1.45rem 0 0 -1.45rem; font-style: normal; font-size: 1.5rem;
+  border-radius: 50%; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 8px 18px -6px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(6px); animation: auth-spin 36s linear infinite reverse;
+}
+.orbit-small > span > i { width: 2.4rem; margin: -1.2rem 0 0 -1.2rem; font-size: 1.2rem; animation-duration: 28s; }
+@keyframes auth-spin { to { rotate: 360deg; } }
+
+/* Dishes scrolling along the bottom of the green panel. */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee > div { display: flex; width: max-content; gap: 2.5rem; padding-left: 2.5rem; animation: marquee 40s linear infinite; }
+.marquee span { white-space: nowrap; font-weight: 600; color: rgb(255 255 255 / 0.85); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* The form card, with a border of colour that slowly goes round. */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.auth-card {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--ang), var(--color-gold-300), var(--color-wood-600), var(--color-gold-100), var(--color-gold-400), var(--color-wood-600), var(--color-gold-300)) border-box;
+  box-shadow: 0 30px 60px -30px rgb(15 74 28 / 0.45), 0 2px 6px rgb(43 26 15 / 0.06);
+  animation: auth-card-in 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both, auth-border 6s linear infinite;
+}
+@keyframes auth-card-in { from { opacity: 0; transform: translateY(30px) scale(0.97); } }
+@keyframes auth-border { to { --ang: 360deg; } }
+
+.auth-stagger > *, .auth-form > *, .auth-form form > * { animation: rise-in 0.55s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.auth-stagger > :nth-child(2) { animation-delay: 0.26s; }
+.auth-form > :nth-child(1) { animation-delay: 0.32s; }
+.auth-form > :nth-child(2) { animation-delay: 0.38s; }
+.auth-form > :nth-child(3) { animation-delay: 0.44s; }
+.auth-form form > :nth-child(2) { animation-delay: 0.44s; }
+.auth-form form > :nth-child(3) { animation-delay: 0.5s; }
+.auth-form form > :nth-child(4) { animation-delay: 0.56s; }
+.auth-form form > :nth-child(5) { animation-delay: 0.62s; }
+.auth-form form > :nth-child(n + 6) { animation-delay: 0.68s; }
+.auth-stagger > :last-child { animation-delay: 0.74s; }
+
+.auth-form input { transition: border-color 0.2s, box-shadow 0.2s; }
+.auth-form input:focus { box-shadow: 0 0 0 4px rgb(31 122 44 / 0.12); }
+.auth-form li { transition: transform 0.2s; }
+.auth-form li:hover { transform: translateY(-2px); }
+/* A light sweeps across the main button now and then. */
+.auth-form button[type='submit'] { position: relative; overflow: hidden; }
+.auth-form button[type='submit']::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%); animation: auth-sweep 3.5s 1.2s ease-in-out infinite;
+}
+@keyframes auth-sweep { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
+.wave { display: inline-block; transform-origin: 70% 80%; animation: wave 2.2s 0.8s ease-in-out infinite; }
+@keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: 16deg; } 20% { rotate: -8deg; } 40% { rotate: -4deg; } 50% { rotate: 10deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .orbit > span > i, .marquee > div, .wave, .auth-card { animation: none !important; }
+  .auth-form button[type='submit']::after { display: none; }
+}
+
+/* Moving between pages: a thin bar along the top. It shows only after a moment, so quick pages never flash it. */
+.loading-bar {
+  position: fixed; inset: 0 0 auto; z-index: 90; height: 3px; overflow: hidden; pointer-events: none;
+  animation: loading-bar-show 0.2s 0.15s both;
+}
+.loading-bar::before {
+  content: ''; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, var(--color-gold-400), var(--color-gold-300), transparent);
+  animation: loading-bar-run 1s ease-in-out infinite;
+}
+@keyframes loading-bar-show { from { opacity: 0; } }
+@keyframes loading-bar-run { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
