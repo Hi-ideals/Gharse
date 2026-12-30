@@ -182,14 +182,19 @@ const STEPS = [
 ];
 
 function HowItWorks() {
+  // While scrolling, a line draws itself from step to step and each step lights up as it is reached.
   return (
     <section className="rounded-4xl bg-wood-100 p-6 md:p-12">
       <h2 className="text-2xl md:text-3xl">How it works</h2>
-      <ol className="mt-5 grid gap-5 md:mt-8 md:grid-cols-3 md:gap-10">
-        {STEPS.map(([emoji, title, text]) => (
-          <li key={title} className="flex gap-4 md:block">
-            <span className="text-4xl md:text-5xl" aria-hidden="true">{emoji}</span>
-            <div className="md:mt-3">
+      <ol className="how-steps mt-5 grid gap-6 md:mt-8 md:grid-cols-3 md:gap-10">
+        {STEPS.map(([emoji, title, text], index) => (
+          <li key={title} className="relative flex gap-4 md:block" style={{ '--i': index }}>
+            {index < STEPS.length - 1 && <span className="how-line" aria-hidden="true"><span /></span>}
+            <span className="how-badge relative z-10 grid size-16 shrink-0 place-items-center rounded-full bg-white text-3xl shadow-card md:size-20 md:text-4xl" aria-hidden="true">
+              {emoji}
+              <span className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full bg-gold-400 font-display text-sm font-bold text-white md:size-7">{index + 1}</span>
+            </span>
+            <div className="md:mt-4">
               <h3 className="text-lg md:text-2xl">{title}</h3>
               <p className="leading-snug text-muted md:text-lg">{text}</p>
             </div>

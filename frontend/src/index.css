@@ -389,3 +389,38 @@
   }
 }
 @keyframes rise-card { from { opacity: 0; transform: translateY(70px) scale(0.88) rotate(var(--tilt, -3deg)); } }
+
+/* "How it works": a line joins the steps. While scrolling, it draws itself from step to step and
+   each step lights up when the line reaches it. Without scroll-linked animation all is shown. */
+.how-line { position: absolute; z-index: 0; overflow: hidden; border-radius: 999px; background: rgb(223 186 128 / 0.55);
+  left: calc(2rem - 2px); width: 4px; top: 4.25rem; bottom: calc(-1.5rem + 0.25rem); }
+.how-line > span { position: absolute; inset: 0; border-radius: inherit; background: var(--color-gold-400); transform-origin: top; }
+@media (min-width: 768px) {
+  .how-line { top: calc(2.5rem - 2px); height: 4px; width: auto; left: 5.5rem; right: calc(-2.5rem + 0.5rem); bottom: auto; }
+  .how-line > span { transform-origin: left; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .how-steps { view-timeline: --how block; }
+    /* Measured while the list comes up into view: step 1 lights, the line to step 2 draws, and so on.
+       All is lit once the whole list is on screen, even at the very end of a short page. */
+    .how-badge, .how-line > span { animation-timeline: --how; animation-fill-mode: both; animation-timing-function: linear; }
+    .how-badge { animation-name: how-light; animation-range: entry calc(5% + var(--i) * 32%) entry calc(15% + var(--i) * 32%); }
+    .how-line > span { animation-name: how-draw-down; animation-range: entry calc(15% + var(--i) * 32%) entry calc(37% + var(--i) * 32%); }
+    .how-steps li > div { animation: how-text linear both; animation-timeline: --how; animation-range: entry calc(5% + var(--i) * 32%) entry calc(20% + var(--i) * 32%); }
+    /* Desktop: the list is short, so it is measured over more scrolling, which the page always has. */
+    @media (min-width: 768px) {
+      .how-line > span { animation-name: how-draw-across; animation-range: cover calc(27% + var(--i) * 14%) cover calc(36% + var(--i) * 14%); }
+      .how-badge { animation-range: cover calc(22% + var(--i) * 14%) cover calc(27% + var(--i) * 14%); }
+      .how-steps li > div { animation-range: cover calc(22% + var(--i) * 14%) cover calc(30% + var(--i) * 14%); }
+    }
+  }
+}
+@keyframes how-light {
+  from { transform: scale(0.8); filter: grayscale(1); opacity: 0.5; box-shadow: 0 0 0 0 rgb(242 85 0 / 0); }
+  60% { transform: scale(1.12); }
+  to { transform: scale(1); filter: none; opacity: 1; box-shadow: 0 0 0 6px rgb(242 85 0 / 0.18); }
+}
+@keyframes how-draw-down { from { transform: scaleY(0); } }
+@keyframes how-draw-across { from { transform: scaleX(0); } }
+@keyframes how-text { from { opacity: 0.35; transform: translateY(8px); } }
