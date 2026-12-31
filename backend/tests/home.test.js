@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import sharp from 'sharp';
@@ -15,7 +15,7 @@ before(async () => {
   await resetDatabase();
   await clean();
   await pool.query('UPDATE categories SET image_key = NULL, is_active = TRUE');
-  await pool.query('UPDATE platform_settings SET hero_image_key = NULL');
+  await pool.query('UPDATE platform_settings SET hero_image_key = NULL, logo_image_key = NULL');
   admin = await loginAdmin();
   photo = await sharp({ create: { width: 900, height: 600, channels: 3, background: '#c83' } }).jpeg().toBuffer();
 });
@@ -70,6 +70,22 @@ test('the banner photo can be set and removed', async () => {
   assert.equal((await del('/admin/home/hero-image', admin.token)).status, 204);
   assert.equal((await home()).heroImage, null);
   assert.ok(!onDisk(heroImage));
+});
+
+test('the logo can be set and removed, and keeps its shape', async () => {
+  assert.equal((await home()).logo, null);
+  const wide = await sharp({ create: { width: 800, height: 200, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: { create: { width: 600, height: 150, channels: 4, background: '#0f4a1c' } }, top: 25, left: 100 }])
+    .png().toBuffer();
+  assert.equal((await upload('logo', wide)).status, 204);
+  const { logo } = await home();
+  assert.ok(onDisk(logo));
+  // The empty see-through edges are cut away, and the logo stays wide.
+  const size = await sharp(readFileSync(join(uploadDir, logo.url.replace('/uploads/', '')))).metadata();
+  assert.deepEqual([size.width, size.height], [600, 150]);
+  assert.equal((await del('/admin/home/logo', admin.token)).status, 204);
+  assert.equal((await home()).logo, null);
+  assert.ok(!onDisk(logo));
 });
 
 test('categories can be renamed, hidden, ordered and deleted', async () => {

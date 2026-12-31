@@ -183,7 +183,7 @@ function SiteFooter() {
     <footer className="mt-20 border-t-4 border-gold-400 bg-wood-900 text-wood-100">
       <div className="mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-8 px-6 py-10">
         <div className="max-w-xs text-white">
-          <Logo className="h-24" />
+          <Logo className="h-24" maxWidth="max-w-64" />
           <p className="mt-3 text-wood-200">Home-cooked food, ordered ahead and brought to your door.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2 font-medium">

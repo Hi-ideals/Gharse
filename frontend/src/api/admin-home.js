@@ -13,6 +13,7 @@ const setImage = (path, file) =>
   api(path, file ? { method: 'PUT', body: photo(file) } : { method: 'DELETE' });
 
 export const setHeroImage = (file) => setImage('/admin/home/hero-image', file);
+export const setLogo = (file) => setImage('/admin/home/logo', file);
 export const setCategoryImage = (id, file) => setImage(`/admin/home/categories/${id}/image`, file);
 export const orderCategories = (ids) => api('/admin/home/categories/order', { method: 'PUT', body: { ids } });
 export const deleteCategory = (id) => api(`/admin/home/categories/${id}`, { method: 'DELETE' });

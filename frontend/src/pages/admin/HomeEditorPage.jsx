@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, ChevronRight, EyeOff, Plus } from 'lucide-react';
 import { useState } from 'react';
-import { orderCategories, setHeroImage, useHomeChange } from '../../api/admin-home.js';
+import { orderCategories, setHeroImage, setLogo, useHomeChange } from '../../api/admin-home.js';
 import { adminHomeQuery } from '../../api/queries.js';
 import { CategoryPicture } from '../../components/Categories.jsx';
 import { LeafMeal } from '../../components/LeafMeal.jsx';
@@ -12,6 +12,7 @@ import { Button, LoadError, Skeleton } from '../../components/ui.jsx';
 import { useSheet } from '../../hooks/useSheet.js';
 import { useTitle } from '../../hooks/useTitle.js';
 import { TabPage } from '../../layouts/Page.jsx';
+import { BUILT_IN_LOGO } from '../../layouts/Logo.jsx';
 import { CategoryForm } from './CategoryForm.jsx';
 
 export function HomeEditorPage() {
@@ -24,11 +25,46 @@ export function HomeEditorPage() {
       {error && !data && <LoadError error={error} retry={refetch} />}
       {data && (
         <div className="mt-6 flex flex-col gap-8">
+          <LogoSection logo={data.logo} />
           <Banner image={data.heroImage} />
           <CategoryList categories={data.categories} />
         </div>
       )}
     </TabPage>
+  );
+}
+
+/** The logo in the header, menus, login pages and loading screen. Shown here as it will look. */
+function LogoSection({ logo }) {
+  const change = useHomeChange(setLogo, 'Logo updated ✨');
+  const src = logo?.url ?? BUILT_IN_LOGO;
+  const preview = 'h-14 w-auto max-w-[min(42vw,13rem)] object-contain';
+  return (
+    <section className="grid overflow-hidden rounded-3xl bg-white shadow-card md:grid-cols-2">
+      <div className="grid grid-rows-2">
+        <div className="flex items-center gap-3 bg-wood-800 px-5 py-6">
+          <img src={src} alt="Your logo on the green header" className={preview} />
+          <span className="ml-auto text-sm text-wood-100">On the header</span>
+        </div>
+        <div className="flex items-center gap-3 bg-wood-50 px-5 py-6">
+          <img src={src} alt="Your logo on the cream page" className={preview} />
+          <span className="ml-auto text-sm text-muted">On the page</span>
+        </div>
+      </div>
+      <div className="flex flex-col justify-center gap-3 p-5 md:p-7">
+        <h2 className="text-2xl">Logo</h2>
+        <p className="leading-snug text-muted">
+          {logo ? 'Your logo is shown across the site.' : 'The Gharse logo is shown until you upload yours.'} A PNG with a
+          see-through background looks best. Empty edges are cut away and it is sized to fit each place. {PHOTO_RULES}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <PhotoButton busy={change.isPending} onPick={(file) => change.mutate(file)}>
+            {logo ? 'Change logo' : 'Upload logo'}
+          </PhotoButton>
+          {logo && <Button variant="quiet" disabled={change.isPending} onClick={() => change.mutate(null)}>Use the Gharse logo</Button>}
+        </div>
+      </div>
+    </section>
   );
 }
 

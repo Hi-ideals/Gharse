@@ -28,6 +28,15 @@ adminHomeRouter.delete('/hero-image', async (req, res) => {
   res.sendStatus(204);
 });
 
+adminHomeRouter.put('/logo', uploadImage, async (req, res) => {
+  await home.setLogo(req.file.buffer);
+  res.sendStatus(204);
+});
+adminHomeRouter.delete('/logo', async (req, res) => {
+  await home.setLogo(null);
+  res.sendStatus(204);
+});
+
 adminHomeRouter.post('/categories', validate({ body: schemas.createCategoryBody }), async (req, res) => {
   res.status(201).json({ data: { category: await home.createCategory(req.valid.body) } });
 });

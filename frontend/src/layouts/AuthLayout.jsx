@@ -38,10 +38,10 @@ export function AuthLayout({ title, subtitle, children, footer }) {
         {/* Phones: the logo with food circling it. */}
         <div className="relative mx-auto grid h-56 w-56 place-items-center md:hidden">
           <Orbit className="orbit-small" />
-          <div className="auth-pop"><Logo className="h-24" /></div>
+          <div className="auth-pop"><Logo className="h-24" maxWidth="max-w-64" /></div>
         </div>
         {/* Desktop: logo, the plate with food circling it, then a big line. */}
-        <div className="auth-pop hidden md:block"><Logo className="h-20 lg:h-24 [@media(max-height:720px)]:h-16" /></div>
+        <div className="auth-pop hidden md:block"><Logo className="h-20 lg:h-24 [@media(max-height:720px)]:h-16" maxWidth="max-w-72" /></div>
         <div className="hidden md:block">
           <p className="auth-rise mt-4 inline-flex rounded-full bg-gold-400 [@media(max-height:720px)]:mt-2 px-4 py-1 font-display text-lg font-bold" style={{ '--i': 0 }}>Order now.</p>
         </div>

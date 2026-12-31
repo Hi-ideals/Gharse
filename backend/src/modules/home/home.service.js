@@ -15,11 +15,12 @@ const toCategory = (row) => ({
 async function readHome(where = '') {
   const [categories, settings] = await Promise.all([
     query(`SELECT * FROM categories ${where} ORDER BY position, created_at`),
-    query('SELECT hero_image_key FROM platform_settings'),
+    query('SELECT hero_image_key, logo_image_key FROM platform_settings'),
   ]);
   return {
     categories: categories.rows.map(toCategory),
     heroImage: toImage(settings.rows[0].hero_image_key),
+    logo: toImage(settings.rows[0].logo_image_key),
   };
 }
 
@@ -73,8 +74,8 @@ export async function orderCategories(ids) {
 }
 
 /** Saves the new photo, if any, then deletes the one it replaces. `swap(key)` returns the old key. */
-async function replaceImage(buffer, swap) {
-  const key = buffer ? await siteImages.save(buffer) : null;
+async function replaceImage(buffer, swap, options) {
+  const key = buffer ? await siteImages.save(buffer, options) : null;
   let oldKey;
   try {
     oldKey = await swap(key);
@@ -109,3 +110,15 @@ export const setHeroImage = (buffer) =>
     );
     return rows[0].hero_image_key;
   });
+
+/** Without a buffer the built-in logo is shown again. Saved sharper than photos, as logos have fine edges. */
+export const setLogo = (buffer) =>
+  replaceImage(buffer, async (key) => {
+    const { rows } = await query(
+      `UPDATE platform_settings SET logo_image_key = $1
+       FROM (SELECT logo_image_key FROM platform_settings FOR UPDATE) old
+       RETURNING old.logo_image_key`,
+      [key],
+    );
+    return rows[0].logo_image_key;
+  }, { quality: 92 });

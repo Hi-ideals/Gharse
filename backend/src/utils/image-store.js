@@ -23,7 +23,7 @@ export async function trimClear(buffer) {
  * Re-encodes an upload as WebP in two sizes. Re-encoding proves the file is a real
  * image and drops hidden data such as the GPS position of a phone photo.
  */
-async function encode(buffer) {
+async function encode(buffer, quality = 80) {
   try {
     const { format, hasAlpha } = await sharp(buffer, { limitInputPixels: MAX_PIXELS }).metadata();
     if (!ALLOWED_FORMATS.has(format)) throw new Error(`Unsupported format ${format}`);
@@ -33,7 +33,7 @@ async function encode(buffer) {
       sharp(source, { limitInputPixels: MAX_PIXELS })
         .rotate()
         .resize(size, size, { fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: 80 })
+        .webp({ quality })
         .toBuffer();
     return await Promise.all([resize(1400), resize(480)]);
   } catch {
@@ -51,8 +51,8 @@ function createImageStore(folder) {
   }
 
   /** Saves an upload and returns its key. */
-  async function save(buffer) {
-    const [full, thumb] = await encode(buffer);
+  async function save(buffer, { quality } = {}) {
+    const [full, thumb] = await encode(buffer, quality);
     const key = randomUUID();
     const names = fileNames(key);
     await mkdir(dir, { recursive: true });

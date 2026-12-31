@@ -20,7 +20,7 @@
         animation: splash-spin 1.1s linear infinite; }
       .splash-ring::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; border: 2px dashed rgb(255 255 255 / 0.16);
         animation: splash-spin 9s linear infinite reverse; }
-      .splash-ring img { width: 160px; height: auto; animation: splash-breathe 1.8s ease-in-out infinite; }
+      .splash-ring img { width: 160px; height: auto; max-height: 150px; object-fit: contain; animation: splash-breathe 1.8s ease-in-out infinite; }
       .splash-dots { display: flex; gap: 8px; }
       .splash-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff8d02; animation: splash-bounce 1s ease-in-out infinite; }
       .splash-dots i:nth-child(2) { background: #fff; animation-delay: 0.15s; }
@@ -36,6 +36,7 @@
     <div id="root">
       <div class="splash" role="status" aria-label="Loading">
         <div class="splash-ring"><img src="/logo.webp" alt="Gharse" width="720" height="463" /></div>
+        <script>try { var logo = localStorage.getItem("gharse-logo"); if (logo) document.currentScript.previousElementSibling.firstChild.src = logo; } catch (e) {}</script>
         <div class="splash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <p>Cooking up something tasty…</p>
       </div>

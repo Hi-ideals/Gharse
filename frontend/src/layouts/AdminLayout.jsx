@@ -38,7 +38,7 @@ function SideMenu() {
   const [logOut, isLeaving] = useLogout();
   return (
     <aside className="sticky top-0 flex h-dvh w-60 shrink-0 flex-col overflow-y-auto bg-wood-800 p-4 text-white">
-      <div className="mb-4 flex items-center justify-between"><Logo className="h-20" /><NotificationBell /></div>
+      <div className="mb-4 flex items-center justify-between"><Logo className="h-20" maxWidth="max-w-36" /><NotificationBell /></div>
       <nav aria-label="Admin" className="flex flex-1 flex-col gap-0.5">
         {ADMIN_SECTIONS.map(({ to, label, Icon, end }) => (
           <NavLink key={to} to={to} end={end} className={link}><Icon className="size-5" aria-hidden="true" /> {label}</NavLink>
