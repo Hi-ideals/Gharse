@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 /** A list of links and actions, like the settings of a phone. */
 export const MenuList = ({ children }) => (
-  <div className="divide-y divide-line overflow-hidden rounded-3xl bg-white shadow-card">{children}</div>
+  <div className="divide-y divide-line overflow-hidden rounded-3xl bg-white shadow-card empty:hidden">{children}</div>
 );
 
 export function MenuRow({ to, Icon, note, children, ...props }) {

@@ -424,3 +424,12 @@
 @keyframes how-draw-down { from { transform: scaleY(0); } }
 @keyframes how-draw-across { from { transform: scaleX(0); } }
 @keyframes how-text { from { opacity: 0.35; transform: translateY(8px); } }
+
+/* Account page, logged out: the plate settles in and floats; a soft glow breathes behind it. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-plate { animation: welcome-in 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both, welcome-float 5s ease-in-out 0.7s infinite; }
+  .welcome-glow { animation: welcome-glow 3.5s ease-in-out infinite; }
+}
+@keyframes welcome-in { from { opacity: 0; transform: translateY(-24px) scale(0.85) rotate(-12deg); } }
+@keyframes welcome-float { 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes welcome-glow { 50% { opacity: 0.55; transform: scale(0.92); } }
