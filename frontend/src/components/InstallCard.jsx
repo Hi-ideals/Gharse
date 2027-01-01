@@ -10,7 +10,7 @@ export function InstallCard() {
   if (!mode || isDismissed) return null;
   return (
     <section className="flex items-center gap-4 rounded-3xl bg-white p-4 shadow-card">
-      <img src="/icon-192.png" alt="" className="size-14" />
+      <img src="/api/v1/brand/icon-192.png" alt="" className="size-14" />
       <div className="flex-1">
         <h2 className="text-lg">Keep Gharse on your phone 📲</h2>
         <p className="leading-snug text-muted">

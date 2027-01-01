@@ -52,7 +52,7 @@ export function AuthLayout({ title, subtitle, children, footer }) {
           </div>
         </div>
         <p className="auth-rise hidden max-w-lg pb-6 font-display text-4xl font-bold leading-[1.05] md:block xl:text-5xl" style={{ '--i': 1 }}>
-          Homemade meals, <span className="text-gold-300">made with love.</span>
+          Homemade food, <span className="text-gold-300">made with love.</span>
         </p>
         <div className="marquee -mx-10 hidden border-t border-white/10 bg-black/15 py-3 md:block" aria-hidden="true">
           <div>{[...STRIP, ...STRIP].map((item, index) => <span key={index}>{item}</span>)}</div>

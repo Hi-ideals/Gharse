@@ -47,10 +47,10 @@ export function InstallPopup() {
   return (
     <Sheet isOpen={sheet.isOpen} onClose={sheet.close} title="Get the Gharse app 📲">
       <div className="flex items-center gap-4 rounded-3xl bg-wood-800 p-4 text-white">
-        <img src="/icon-192.png" alt="" className="size-16 rounded-2xl shadow-lg" />
+        <img src="/api/v1/brand/icon-192.png" alt="" className="size-16 rounded-2xl shadow-lg" />
         <div className="leading-snug">
           <p className="font-display text-xl font-bold">Gharse</p>
-          <p className="text-gold-300">Homemade meals, made with love.</p>
+          <p className="text-gold-300">Homemade food, made with love.</p>
         </div>
       </div>
       <ul className="mt-4 space-y-2.5">

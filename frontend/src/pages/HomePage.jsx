@@ -108,7 +108,7 @@ function SoldOut({ deliverTo }) {
 const Tagline = ({ className = '' }) => (
   <h1 className={`leading-[1.04]! ${className}`}>
     <span className="hero-rise block whitespace-nowrap">Order now.</span>
-    <span className="hero-rise block whitespace-nowrap text-gold-300" style={{ '--i': 1 }}>Homemade meals,</span>
+    <span className="hero-rise block whitespace-nowrap text-gold-300" style={{ '--i': 1 }}>Homemade food,</span>
     <span className="hero-rise block whitespace-nowrap" style={{ '--i': 2 }}>made with love.</span>
   </h1>
 );

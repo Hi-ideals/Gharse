@@ -3,10 +3,6 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// From the Gharse logo: the green of "Ghar" and the cream page.
-const WOOD = '#0f4a1c';
-const CREAM = '#fffaf0';
-
 export default defineConfig(({ mode }) => {
   const target = loadEnv(mode, process.cwd(), '').API_TARGET || 'http://localhost:5000';
   // The browser always talks to one origin, here and behind Nginx, so cookies just work.
@@ -27,26 +23,9 @@ export default defineConfig(({ mode }) => {
         // Lets Chrome offer "Install app" while running `npm run dev` too, not only on a build.
         devOptions: { enabled: true, navigateFallbackAllowlist: [/^\/$/] },
         includeAssets: ['apple-touch-icon.png'],
-        manifest: {
-          id: '/',
-          name: 'Gharse',
-          short_name: 'Gharse',
-          description: 'Pre-order home-cooked food from kitchens near you.',
-          lang: 'en-IN',
-          start_url: '/',
-          scope: '/',
-          display: 'standalone',
-          orientation: 'portrait',
-          theme_color: WOOD,
-          background_color: CREAM,
-          categories: ['food', 'shopping'],
-          icons: [
-            { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-            { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-            { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          ],
-          shortcuts: [{ name: 'Explore food', url: '/browse' }],
-        },
+        // The backend serves it (/api/v1/brand/manifest.webmanifest), so the app icon follows the
+        // logo the admin uploads. index.html links to it.
+        manifest: false,
         workbox: {
           // Shows phone notifications and opens the right page when one is tapped.
           importScripts: ['/push-sw.js'],

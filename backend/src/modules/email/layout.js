@@ -36,7 +36,7 @@ export function render({ preheader, heading, intro, rows = [], note, button, foo
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden">
     <tr><td style="background:${GREEN};padding:14px 24px;color:#ffffff;font-size:24px;font-weight:800">
-      <a href="${escape(appUrl())}" style="text-decoration:none;color:#ffffff"><img src="${escape(appUrl())}/email-logo.png" width="160" height="103" alt="Gharse · Swad Har Ghar Ka" style="display:block;border:0;outline:none;width:160px;height:103px;color:${SAFFRON};font-size:22px;font-weight:800"></a></td></tr>
+      <a href="${escape(appUrl())}" style="text-decoration:none;color:#ffffff"><img src="${escape(appUrl())}/api/v1/brand/email-logo.png" width="160" height="103" alt="Gharse · Swad Har Ghar Ka" style="display:block;border:0;outline:none;width:160px;height:103px;color:${SAFFRON};font-size:22px;font-weight:800"></a></td></tr>
     <tr><td style="height:4px;line-height:4px;font-size:0;background:${ORANGE}">&nbsp;</td></tr>
     <tr><td style="padding:24px">
       <h1 style="margin:0 0 8px;color:${INK};font-size:22px;line-height:1.3">${escape(heading)}</h1>

@@ -14,6 +14,7 @@ import { bulkRouter } from './modules/bulk/bulk.routes.js';
 import { complaintsRouter } from './modules/complaints/complaints.routes.js';
 import { deliveryRouter } from './modules/delivery/delivery.routes.js';
 import { homeRouter } from './modules/home/home.routes.js';
+import { brandRouter } from './modules/brand/brand.routes.js';
 import { listingsRouter } from './modules/listings/listings.routes.js';
 import { notificationsRouter } from './modules/notifications/notifications.routes.js';
 import { ordersRouter } from './modules/orders/orders.routes.js';
@@ -39,6 +40,9 @@ export function createApp() {
     await query('SELECT 1');
     res.json({ data: { status: 'ok' } });
   });
+
+  // Before the rate limit: every page, notification and email asks for these.
+  app.use('/api/v1/brand', brandRouter);
 
   // Before the rate limit and JSON parsing: Razorpay sends many events, signed as raw bytes.
   app.use('/api/v1/payments/webhook', webhookRouter);

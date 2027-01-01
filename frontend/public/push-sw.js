@@ -11,8 +11,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: message.body || '',
-      icon: '/icon-192.png',
-      badge: '/icon-192.png',
+      icon: '/api/v1/brand/icon-192.png',
+      badge: '/api/v1/brand/icon-192.png',
       tag: message.tag,
       // A newer update about the same order still buzzes the phone.
       renotify: Boolean(message.tag),

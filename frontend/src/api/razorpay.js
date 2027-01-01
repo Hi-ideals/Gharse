@@ -29,7 +29,7 @@ function askForPayment(Razorpay, payment, description) {
       currency: payment.currency,
       name: 'Gharse',
       description,
-      image: `${window.location.origin}/icon-192.png`,
+      image: `${window.location.origin}/api/v1/brand/icon-192.png`,
       prefill: {
         name: payment.customer.name,
         email: payment.customer.email,

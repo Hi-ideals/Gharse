@@ -1,6 +1,7 @@
 import { query, withTransaction } from '../../config/db.js';
 import { AppError, notFound } from '../../utils/errors.js';
 import { siteImages } from '../../utils/image-store.js';
+import { removeIcons, saveIcons } from '../brand/brand-icons.js';
 
 const toImage = (key) => (key ? siteImages.urls(key) : null);
 
@@ -73,17 +74,25 @@ export async function orderCategories(ids) {
   });
 }
 
-/** Saves the new photo, if any, then deletes the one it replaces. `swap(key)` returns the old key. */
-async function replaceImage(buffer, swap, options) {
-  const key = buffer ? await siteImages.save(buffer, options) : null;
+/**
+ * Saves the new photo, if any, then deletes the one it replaces. `swap(key)` returns the old key.
+ * `extra` makes and deletes more files that belong to the photo, such as the app icons of a logo.
+ */
+async function replaceImage(buffer, swap, { quality, extra } = {}) {
+  const key = buffer ? await siteImages.save(buffer, { quality }) : null;
+  const drop = async (dropKey) => {
+    await siteImages.remove([dropKey]);
+    if (extra) await extra.remove(dropKey);
+  };
   let oldKey;
   try {
+    if (key && extra) await extra.save(key, buffer);
     oldKey = await swap(key);
   } catch (error) {
-    if (key) await siteImages.remove([key]);
+    if (key) await drop(key);
     throw error;
   }
-  if (oldKey) await siteImages.remove([oldKey]);
+  if (oldKey) await drop(oldKey);
 }
 
 /** Without a buffer the photo is removed and the emoji is shown again. */
@@ -111,7 +120,10 @@ export const setHeroImage = (buffer) =>
     return rows[0].hero_image_key;
   });
 
-/** Without a buffer the built-in logo is shown again. Saved sharper than photos, as logos have fine edges. */
+/**
+ * Without a buffer the built-in logo is shown again. Saved sharper than photos, as logos have fine
+ * edges, and with the app icons, tab icon and email logo made from it.
+ */
 export const setLogo = (buffer) =>
   replaceImage(buffer, async (key) => {
     const { rows } = await query(
@@ -121,4 +133,4 @@ export const setLogo = (buffer) =>
       [key],
     );
     return rows[0].logo_image_key;
-  }, { quality: 92 });
+  }, { quality: 92, extra: { save: saveIcons, remove: removeIcons } });
