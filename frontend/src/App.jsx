@@ -98,6 +98,8 @@ const router = createBrowserRouter([
     children: [
       // A tapped phone alert, for any kind of account.
       { path: 'notification/:id', lazy: page(() => import('./pages/OpenNotificationPage.jsx'), 'OpenNotificationPage') },
+      // For everyone, signed in or not, whatever their role.
+      { path: 'terms', lazy: page(() => import('./pages/TermsPage.jsx'), 'TermsPage') },
       {
         Component: ShopOnly,
         children: [

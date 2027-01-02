@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Bell, KeyRound, LogOut, MapPin, MessageCircleQuestion } from 'lucide-react';
+import { Bell, FileText, KeyRound, LogOut, MapPin, MessageCircleQuestion } from 'lucide-react';
 import { Outlet } from 'react-router';
 import { setArea } from '../../api/delivery.js';
 import { meQuery, partnerQuery, useRefreshMine } from '../../api/mine.js';
@@ -50,6 +50,7 @@ export function PartnerAccountPage() {
         <PushRow />
         <MenuRow to="/delivery/help" Icon={MessageCircleQuestion}>Help</MenuRow>
         <MenuRow to="/delivery/password" Icon={KeyRound}>Change password</MenuRow>
+        <MenuRow to="/terms" Icon={FileText}>Terms &amp; Conditions</MenuRow>
         <InstallRow />
         <MenuRow Icon={LogOut} disabled={isLeaving} onClick={logOut}>Log out</MenuRow>
       </MenuList>

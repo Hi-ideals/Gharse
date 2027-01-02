@@ -190,6 +190,7 @@ function SiteFooter() {
           <Link className="py-2 hover:text-white" to="/browse">Explore food</Link>
           <Link className="py-2 hover:text-white" to="/kitchens">Kitchens</Link>
           {!user && <Link className="py-2 hover:text-white" to="/register?as=delivery">Deliver with us</Link>}
+          <Link className="py-2 hover:text-white" to="/terms">Terms &amp; Conditions</Link>
         </nav>
       </div>
     </footer>

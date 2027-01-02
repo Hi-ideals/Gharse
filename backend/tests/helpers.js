@@ -62,6 +62,7 @@ export function person(extra = {}) {
     email: `person${sequence}@example.com`,
     phone: String(9000000000 + sequence),
     password: PASSWORD,
+    acceptTerms: true,
     ...extra,
   };
 }

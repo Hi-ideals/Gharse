@@ -43,7 +43,22 @@ test('invalid input lists every bad field', async () => {
   const res = await post('/auth/register', { fullName: 'A', email: 'x', phone: '123', password: 'short' });
   assert.equal(res.status, 400);
   const fields = new Set(res.body.error.details.map((detail) => detail.field));
-  assert.deepEqual(fields, new Set(['fullName', 'email', 'phone', 'password']));
+  assert.deepEqual(fields, new Set(['fullName', 'email', 'phone', 'password', 'acceptTerms']));
+});
+
+test('signing up needs the Terms & Conditions, and records when they were agreed to', async () => {
+  for (const [path, acceptTerms] of [['/auth/register', undefined], ['/auth/register', false], ['/auth/delivery/register', undefined]]) {
+    const res = await post(path, person({ acceptTerms }));
+    assert.equal(res.status, 400, path);
+    assert.equal(res.body.error.details[0].field, 'acceptTerms');
+  }
+  for (const path of ['/auth/register', '/auth/delivery/register']) {
+    const input = person();
+    assert.equal((await post(path, input)).status, 201, path);
+    const { rows } = await pool.query('SELECT terms_accepted_at, terms_version FROM users WHERE email = $1', [input.email]);
+    assert.ok(rows[0].terms_accepted_at instanceof Date);
+    assert.equal(rows[0].terms_version, '2027-01-02');
+  }
 });
 
 test('malformed JSON gives 400 and an unknown path gives 404', async () => {

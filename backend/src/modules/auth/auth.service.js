@@ -5,6 +5,7 @@ import { env } from '../../config/env.js';
 import { disconnectUser } from '../../realtime.js';
 import { AppError, forbidden, unauthorized } from '../../utils/errors.js';
 import { createRefreshToken, hashRefreshToken, signAccessToken } from './tokens.js';
+import { TERMS_VERSION } from './auth.schemas.js';
 
 const BCRYPT_ROUNDS = 12;
 // Two browser tabs may refresh together. Within this window a reused token is not seen as theft.
@@ -30,12 +31,13 @@ async function issueSession(db, user, familyId = randomUUID()) {
   return { user: toPublicUser(user), accessToken: signAccessToken(user), refreshToken };
 }
 
+/** With `acceptTerms`, records that the person agreed to the current Terms & Conditions, and when. */
 export async function createAccount(db, input, role) {
   const passwordHash = await bcrypt.hash(input.password, BCRYPT_ROUNDS);
   const { rows } = await db.query(
-    `INSERT INTO users (full_name, email, phone, password_hash, role)
-     VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-    [input.fullName, input.email, input.phone, passwordHash, role],
+    `INSERT INTO users (full_name, email, phone, password_hash, role, terms_accepted_at, terms_version)
+     VALUES ($1, $2, $3, $4, $5, CASE WHEN $6 THEN now() END, CASE WHEN $6 THEN $7 END) RETURNING *`,
+    [input.fullName, input.email, input.phone, passwordHash, role, input.acceptTerms === true, TERMS_VERSION],
   );
   return rows[0];
 }

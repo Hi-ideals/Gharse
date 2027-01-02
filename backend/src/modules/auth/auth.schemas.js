@@ -10,11 +10,23 @@ const newPassword = z
   .refine((value) => Buffer.byteLength(value) <= 72, 'Password is too long.')
   .refine((value) => /\p{L}/u.test(value) && /\d/.test(value), 'Use both letters and numbers.');
 
-export const registerUserSchema = z.object({
+/** A person's account details. Admin accounts, made on the server, use only these. */
+export const accountSchema = z.object({
   fullName: z.string().trim().min(2, 'Enter your full name.').max(100),
   email,
   phone,
   password: newPassword,
+});
+
+/**
+ * The Terms & Conditions as they stand now (frontend/src/content/terms.js). Change it when people
+ * must agree to new terms.
+ */
+export const TERMS_VERSION = '2027-01-02';
+
+/** Everyone who signs up must agree to the Terms & Conditions. */
+export const registerUserSchema = accountSchema.extend({
+  acceptTerms: z.literal(true, 'Please agree to the Terms & Conditions to continue.'),
 });
 
 /** As simple as any account. The vehicle and documents come later, in the approval form. */

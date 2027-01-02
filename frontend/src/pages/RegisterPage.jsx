@@ -1,8 +1,12 @@
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
+import { TERMS_FOR } from '../content/terms.js';
+import { Sheet } from '../components/Sheet.jsx';
+import { TermsText } from '../components/TermsText.jsx';
 import { PasswordField } from '../components/PasswordField.jsx';
 import { Button, Field, FormError } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useForm } from '../hooks/useForm.js';
+import { useSheet } from '../hooks/useSheet.js';
 import { useTitle } from '../hooks/useTitle.js';
 import { AUTH_LINK, AuthLayout } from '../layouts/AuthLayout.jsx';
 import { destinationFor } from '../utils/areas.js';
@@ -26,7 +30,7 @@ export function RegisterPage() {
   useTitle(isPartner ? 'Deliver with us' : 'Create an account');
 
   const form = useForm(
-    { fullName: '', phone: '', email: '', password: '' },
+    { fullName: '', phone: '', email: '', password: '', acceptTerms: false },
     async (person) => {
       if (isPartner) {
         // The vehicle and documents come next, in the approval form.
@@ -38,6 +42,11 @@ export function RegisterPage() {
       }
     },
   );
+
+  const terms = useSheet('terms');
+  const agree = () => { form.set('acceptTerms', true); terms.close(); };
+  // Ticking the box shows the terms first; the tick stays only once the person agrees to them.
+  const onTick = (event) => (event.target.checked ? terms.open() : form.set('acceptTerms', false));
 
   if (user && !form.busy) return <Navigate to={destinationFor(user.role, params.get('next'))} replace />;
   const choose = (next) => setParams((current) => {
@@ -73,8 +82,37 @@ export function RegisterPage() {
         <Field label="Email" type="email" autoComplete="email" {...form.field('email')} />
         <PasswordField label="Password" autoComplete="new-password" hint="At least 8 characters, with letters and numbers." {...form.field('password')} />
 
+        <div>
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-line bg-white p-3 has-checked:border-leaf-600 has-checked:bg-leaf-50">
+            <input type="checkbox" checked={form.values.acceptTerms} onChange={onTick}
+              aria-invalid={Boolean(form.error('acceptTerms'))} aria-describedby="terms-note"
+              className="mt-0.5 size-5 shrink-0 accent-leaf-600" />
+            <span className="leading-snug">
+              I have read and agree to the Terms &amp; Conditions
+              {isPartner ? ' for delivery partners' : ' for customers and home cooks'}.
+            </span>
+          </label>
+          <p id="terms-note" className={`mt-1.5 px-1 text-sm ${form.error('acceptTerms') ? 'font-semibold text-clay-600' : 'text-muted'}`}>
+            {form.error('acceptTerms') ?? 'Tick the box to read them before you agree.'}{' '}
+            <button type="button" onClick={terms.open} className={AUTH_LINK}>Read the terms</button>
+          </p>
+        </div>
+
         <Button type="submit" busy={form.busy} className="mt-2 w-full">Create account</Button>
       </form>
+      <Sheet isOpen={terms.isOpen} onClose={terms.close} title="Terms & Conditions">
+        {terms.isOpen && (
+          <div className="flex flex-col">
+            <TermsText parts={TERMS_FOR[kind]} compact />
+            <div className="sticky bottom-0 -mx-5 mt-6 border-t border-line bg-white px-5 pb-1 pt-3 md:-mx-7 md:px-7">
+              <Button onClick={agree} className="w-full">I agree to these terms</Button>
+              <p className="mt-2 text-center text-sm text-muted">
+                You can read every part any time on the <Link to="/terms" target="_blank" className={AUTH_LINK}>Terms page</Link>.
+              </p>
+            </div>
+          </div>
+        )}
+      </Sheet>
     </AuthLayout>
   );
 }

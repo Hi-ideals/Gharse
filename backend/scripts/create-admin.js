@@ -1,9 +1,9 @@
 import { pool } from '../src/config/db.js';
-import { registerUserSchema } from '../src/modules/auth/auth.schemas.js';
+import { accountSchema } from '../src/modules/auth/auth.schemas.js';
 import { createAccount } from '../src/modules/auth/auth.service.js';
 
 try {
-  const input = registerUserSchema.safeParse({
+  const input = accountSchema.safeParse({
     fullName: process.env.ADMIN_NAME,
     email: process.env.ADMIN_EMAIL,
     phone: process.env.ADMIN_PHONE,

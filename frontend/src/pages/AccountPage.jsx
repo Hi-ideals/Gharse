@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Bell, ChevronRight, KeyRound, LogOut, MapPin, MessageCircleQuestion } from 'lucide-react';
+import { Bell, ChevronRight, FileText, KeyRound, LogOut, MapPin, MessageCircleQuestion } from 'lucide-react';
 import { Link } from 'react-router';
 import { meQuery } from '../api/mine.js';
 import { MenuList, MenuRow } from '../components/MenuList.jsx';
@@ -106,6 +106,7 @@ function Menu() {
         {user && <MenuRow to="/help" Icon={MessageCircleQuestion}>Help</MenuRow>}
         {user && <MenuRow to="/account/password" Icon={KeyRound}>Change password</MenuRow>}
         <InstallRow />
+        <MenuRow to="/terms" Icon={FileText}>Terms &amp; Conditions</MenuRow>
         {user && <MenuRow Icon={LogOut} onClick={logOut} disabled={isLeaving}>Log out</MenuRow>}
       </MenuList>
     </div>
