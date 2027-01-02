@@ -2,10 +2,11 @@ import { useQuery } from '@tanstack/react-query';
 import { CirclePlay, CircleStop, Eye, ReceiptText, RotateCcw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { closeListing, deleteListing, ownListingQuery, publishListing } from '../../api/seller.js';
+import { closeListing, deleteListing, discardChanges, ownListingQuery, publishListing } from '../../api/seller.js';
 import { useChange } from '../../api/mine.js';
-import { ListingPill } from '../../components/ListingPill.jsx';
+import { ChangesPill, ListingPill, savedMessage } from '../../components/ListingPill.jsx';
 import { Button, Card, ConfirmButton, FormError, LoadError, Skeleton } from '../../components/ui.jsx';
+import { formatPrice } from '../../utils/format.js';
 import { useTitle } from '../../hooks/useTitle.js';
 import { Page } from '../../layouts/Page.jsx';
 import { FoodForm } from './FoodForm.jsx';
@@ -58,7 +59,7 @@ export function EditFoodPage() {
 
 function Overview({ listing }) {
   const navigate = useNavigate();
-  const publish = useChange(publishListing, 'On sale again 🎉');
+  const publish = useChange(publishListing, (saved) => (saved.approval === 'APPROVED' ? 'On sale again 🎉' : savedMessage(saved, true)));
   const close = useChange(closeListing, 'No new orders will come in');
   const remove = useChange(deleteListing, 'Draft deleted');
   const { id, status } = listing;
@@ -66,15 +67,16 @@ function Overview({ listing }) {
   const busy = publish.isPending || close.isPending || remove.isPending;
   return (
     <Card className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="min-w-0 truncate text-2xl">{listing.title}</h2>
-        <ListingPill listing={listing} />
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        <h2 className="min-w-0 text-2xl sm:truncate">{listing.title}</h2>
+        <span className="flex flex-wrap gap-1.5 sm:justify-end"><ListingPill listing={listing} /><ChangesPill listing={listing} /></span>
       </div>
       {status === 'REMOVED' && <FormError>The admin removed this food. Reason: {listing.removalReason}</FormError>}
+      {status !== 'REMOVED' && <ApprovalNotice listing={listing} />}
       {status !== 'DRAFT' && <SoldBar sold={sold} total={listing.quantityTotal} />}
       <div className="mt-1 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {status !== 'DRAFT' && <ActionTile Icon={ReceiptText} to={`/seller/orders?listing=${id}`}>See orders</ActionTile>}
-        {status === 'PUBLISHED' && <ActionTile Icon={Eye} to={`/food/${id}`}>See it as a customer</ActionTile>}
+        {status === 'PUBLISHED' && listing.approval === 'APPROVED' && <ActionTile Icon={Eye} to={`/food/${id}`}>See it as a customer</ActionTile>}
         {status !== 'DRAFT' && status !== 'REMOVED' && <ActionTile Icon={RotateCcw} to={`/seller/food/new?copy=${id}`}>Sell it again</ActionTile>}
         {status === 'CLOSED' && (
           <ActionTile Icon={CirclePlay} tone="main" disabled={busy} onClick={() => publish.mutate(id)}>Open for orders</ActionTile>
@@ -88,6 +90,51 @@ function Overview({ listing }) {
         )}
       </div>
     </Card>
+  );
+}
+
+/**
+ * Where the food stands with the admin. New food is hidden until approved; changes to approved
+ * food wait while customers keep seeing the approved version.
+ */
+function ApprovalNotice({ listing }) {
+  const drop = useChange(discardChanges, 'Changes dropped. Customers see the approved version.');
+  const { approval, changes, reviewNote, approvedVersion, status } = listing;
+  const box = 'rounded-2xl px-4 py-3 leading-snug';
+  if (approval === 'REJECTED') {
+    return (
+      <div className={`${box} bg-clay-50 text-clay-700`} role="status">
+        <p className="font-semibold">✏️ The admin asked for changes</p>
+        <p className="mt-1 text-ink">{reviewNote}</p>
+        <p className="mt-1 text-sm text-muted">Fix it below and save. It goes back to the admin to check.</p>
+      </div>
+    );
+  }
+  if (approval === 'PENDING' && status !== 'DRAFT') {
+    return (
+      <div className={`${box} bg-gold-100`} role="status">
+        <p className="font-semibold">⏳ Waiting for the admin</p>
+        <p className="mt-1 text-sm text-muted">Customers cannot see this food until the admin approves it. You will get a notification.</p>
+      </div>
+    );
+  }
+  if (!changes) return null;
+  return (
+    <div className={`${box} ${changes === 'REJECTED' ? 'bg-clay-50' : 'bg-gold-100'}`} role="status">
+      <p className="font-semibold">{changes === 'REJECTED' ? '✏️ The admin sent your changes back' : '⏳ Your changes are waiting for the admin'}</p>
+      {changes === 'REJECTED' && <p className="mt-1">{reviewNote}</p>}
+      <div className="mt-2 flex items-center gap-3 rounded-xl bg-white/70 p-2">
+        {approvedVersion.images[0] && <img src={approvedVersion.images[0].thumbUrl} alt="" className="size-12 shrink-0 rounded-lg object-cover" />}
+        <p className="min-w-0 text-sm leading-snug">
+          <span className="block text-muted">Customers still see</span>
+          <span className="block truncate font-semibold">{approvedVersion.title} · {formatPrice(approvedVersion.pricePaise)}</span>
+        </p>
+      </div>
+      <ConfirmButton className="mt-2 min-h-11! px-3! text-base!" busy={drop.isPending}
+        confirm="Tap again to drop them" onConfirm={() => drop.mutate(listing.id)}>
+        Drop my changes
+      </ConfirmButton>
+    </div>
   );
 }
 

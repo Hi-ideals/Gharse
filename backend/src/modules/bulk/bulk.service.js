@@ -137,8 +137,10 @@ export const acceptRequest = (sellerId, requestId, { unitPricePaise, message }) 
       : { rows: [] };
     const { rows: listings } = await client.query(
       `INSERT INTO listings (seller_id, title, description, food_type, price_paise, quantity_total, quantity_available,
-         preparation_date, delivery_date, order_deadline, status, category_id, offers_delivery, offers_pickup)
-       VALUES ($1, $2, $3, 'VEG', $4, $5, $5, $6, $6, ($6::date)::timestamp AT TIME ZONE 'Asia/Kolkata', 'BULK', $7, $8, $9)
+         preparation_date, delivery_date, order_deadline, status, category_id, offers_delivery, offers_pickup, approval)
+       VALUES ($1, $2, $3, 'VEG', $4, $5, $5, $6, $6, ($6::date)::timestamp AT TIME ZONE 'Asia/Kolkata', 'BULK', $7, $8, $9,
+         -- A price the customer asked for and agreed between the two: there is nothing public to check.
+         'APPROVED')
        RETURNING id`,
       [
         sellerId, request.title, from[0]?.description || `Bulk order of ${request.quantity} plates.`, unitPricePaise,

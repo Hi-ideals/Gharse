@@ -25,6 +25,8 @@ export const listPartnersQuery = z.object({
 export const listListingsQuery = z.object({
   q,
   status: z.enum(['DRAFT', 'PUBLISHED', 'CLOSED', 'REMOVED']).optional(),
+  // Only food waiting for the admin's approval, oldest first.
+  waiting: flag,
   sellerId: id.optional(),
   ...paging,
 });

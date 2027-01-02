@@ -5,6 +5,7 @@ export function notificationLink({ type, orderId, listingId, asSeller }, role) {
     if (isAbout('COMPLAINT')) return '/admin/complaints';
     if (type === 'SELLER_APPLIED') return '/admin/users?show=SELLERS_TO_APPROVE';
     if (type === 'PARTNER_APPLIED') return '/admin/partners?status=PENDING';
+    if (type === 'FOOD_TO_APPROVE') return listingId ? `/admin/food/${listingId}` : '/admin/food?status=WAITING';
     return orderId ? `/admin/orders/${orderId}` : null;
   }
   if (role === 'DELIVERY') {
@@ -16,6 +17,8 @@ export function notificationLink({ type, orderId, listingId, asSeller }, role) {
   }
   if (isAbout('COMPLAINT')) return '/help';
   if (type === 'FOOD_BACK') return `/food/${listingId}`;
+  // The admin approved the seller's food, or sent it back.
+  if (type === 'FOOD_APPROVED' || type === 'FOOD_SENT_BACK') return listingId ? `/seller/food/${listingId}` : '/seller/food';
   if (type === 'REVIEW_RECEIVED') return listingId ? `/food/${listingId}#reviews-heading` : '/seller';
   if (type === 'BULK_REQUESTED') return '/seller/bulk';
   if (isAbout('BULK')) return '/bulk';
@@ -34,5 +37,6 @@ export const notificationEmoji = (type) => ({
   BULK_REQUESTED: '🍱', BULK_ACCEPTED: '🎉', BULK_DECLINED: '📄',
   SELLER_APPLIED: '👩‍🍳', SELLER_APPROVED: '🎉', SELLER_REJECTED: '📄', PARTNER_APPLIED: '🛵',
   LISTING_REMOVED: '⚠️', LISTING_RESTORED: '✅',
+  FOOD_TO_APPROVE: '🍽️', FOOD_APPROVED: '✅', FOOD_SENT_BACK: '✏️',
   COMPLAINT_OPENED: '🙋', COMPLAINT_REPLY: '💬', COMPLAINT_RESOLVED: '🤝',
 }[type] ?? '🔔');

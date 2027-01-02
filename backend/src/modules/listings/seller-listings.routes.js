@@ -51,6 +51,11 @@ sellerListingsRouter.post('/:id/close', validId, async (req, res) => {
   send(res, await service.closeListing(req.user.id, req.valid.params.id));
 });
 
+// Takes back changes to approved food that are waiting for the admin.
+sellerListingsRouter.post('/:id/discard-changes', validId, async (req, res) => {
+  send(res, await service.discardChanges(req.user.id, req.valid.params.id));
+});
+
 sellerListingsRouter.post(
   '/:id/images',
   validId,

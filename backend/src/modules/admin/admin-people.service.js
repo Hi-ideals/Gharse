@@ -2,6 +2,7 @@ import { query, withTransaction } from '../../config/db.js';
 import { conflict, notFound } from '../../utils/errors.js';
 import { listingImages } from '../../utils/image-store.js';
 import { listQuery, searchFilter } from '../../utils/list-query.js';
+import { WAITING } from '../listings/approval.js';
 import { notify } from '../notifications/notifications.service.js';
 
 const SELLER_STATUS = `CASE WHEN a.user_id IS NULL OR (a.approval_status = 'PENDING' AND a.submitted_at IS NULL)
@@ -86,23 +87,25 @@ export async function listPartners({ q, status, online, page, pageSize }) {
   return { partners: rows, ...paging };
 }
 
-export async function listListings({ q, status, sellerId, page, pageSize }) {
+export async function listListings({ q, status, waiting, sellerId, page, pageSize }) {
   const { rows, ...paging } = await listQuery({
     select: `l.id, l.title, l.food_type AS "foodType", l.price_paise AS "pricePaise",
       l.quantity_total AS "quantityTotal", l.quantity_available AS "quantityAvailable",
       l.delivery_date AS "deliveryDate", to_char(l.delivery_time, 'HH24:MI') AS "deliveryTime", l.order_deadline AS "orderDeadline", l.status,
       l.removal_reason AS "removalReason", l.seller_id AS "sellerId",
+      l.approval, l.changes_status AS "changes", l.submitted_at AS "submittedAt", (${WAITING}) AS "isWaiting",
       s.kitchen_name AS "kitchenName", s.city, l.created_at AS "createdAt",
       (SELECT i.file_key FROM listing_images i
-       WHERE i.listing_id = l.id ORDER BY i.position LIMIT 1) AS image_key`,
+       WHERE i.listing_id = l.id AND i.state <> 'REMOVING' ORDER BY i.position LIMIT 1) AS image_key`,
     // Offers made for bulk requests are not on any menu, so they are left out.
     from: "listings l JOIN seller_profiles s ON s.user_id = l.seller_id AND l.status <> 'BULK'",
     filters: [
       searchFilter(q, ['l.title', 's.kitchen_name']),
       [status, (p) => `l.status = ${p}`],
       [sellerId, (p) => `l.seller_id = ${p}`],
+      [waiting || undefined, (p) => `${p}::boolean AND ${WAITING}`],
     ],
-    orderBy: 'l.created_at DESC, l.id',
+    orderBy: waiting ? 'l.submitted_at, l.id' : 'l.created_at DESC, l.id',
     page,
     pageSize,
   });

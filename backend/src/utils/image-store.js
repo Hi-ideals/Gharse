@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -7,6 +7,8 @@ import { AppError } from './errors.js';
 
 const ALLOWED_FORMATS = new Set(['jpeg', 'png', 'webp']);
 const MAX_PIXELS = 50_000_000;
+
+export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
 const fileNames = (key) => ({ full: `${key}.webp`, thumb: `${key}-thumb.webp` });
 
@@ -51,7 +53,12 @@ function createImageStore(folder) {
   }
 
   /** Saves an upload and returns its key. */
-  async function save(buffer, { quality } = {}) {
+  async function save(buffer, options) {
+    return (await saveHashed(buffer, options)).key;
+  }
+
+  /** Also returns the SHA-256 of the saved full-size file and of the upload itself. */
+  async function saveHashed(buffer, { quality } = {}) {
     const [full, thumb] = await encode(buffer, quality);
     const key = randomUUID();
     const names = fileNames(key);
@@ -63,7 +70,7 @@ function createImageStore(folder) {
       await remove([key]);
       throw error;
     }
-    return key;
+    return { key, fileHash: sha256(full), uploadHash: sha256(buffer) };
   }
 
   /** A file that cannot be deleted is only wasted space, so it must not fail the request. */
@@ -77,7 +84,7 @@ function createImageStore(folder) {
     }
   }
 
-  return { urls, save, remove };
+  return { urls, save, saveHashed, remove };
 }
 
 export const listingImages = createImageStore('listings');

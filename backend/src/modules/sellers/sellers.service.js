@@ -45,7 +45,9 @@ export async function getPublicProfile(sellerId) {
   return { ...rows[0], rating: toRating(rows[0].rating) };
 }
 
-const ON_SALE = "l.seller_id = s.user_id AND l.status = 'PUBLISHED' AND l.order_deadline > now() AND l.quantity_available > 0";
+const ON_SALE = "l.seller_id = s.user_id AND l.status = 'PUBLISHED' AND l.approval = 'APPROVED' AND l.order_deadline > now() AND l.quantity_available > 0";
+// Food that customers have seen: approved, and put on sale at least once.
+const SHOWN = "l.seller_id = s.user_id AND l.status IN ('PUBLISHED', 'CLOSED') AND l.approval = 'APPROVED'";
 
 /**
  * Kitchens for customers to look through: those that have offered food at least once,
@@ -57,10 +59,10 @@ export async function listKitchens({ q, deliverTo, page, pageSize }) {
       s.created_at AS "sellingSince", ${KITCHEN_RATING('s.user_id')} AS rating,
       (SELECT count(*)::int FROM listings l WHERE ${ON_SALE}) AS "dishesOnSale",
       (SELECT i.file_key FROM listings l JOIN listing_images i ON i.listing_id = l.id
-       WHERE l.seller_id = s.user_id AND l.status IN ('PUBLISHED', 'CLOSED')
+       WHERE ${SHOWN} AND i.state <> 'ADDED'
        ORDER BY l.created_at DESC, i.position LIMIT 1) AS cover_key`,
     from: `seller_profiles s JOIN users u ON u.id = s.user_id AND u.status = 'ACTIVE'
-      AND EXISTS (SELECT 1 FROM listings l WHERE l.seller_id = s.user_id AND l.status IN ('PUBLISHED', 'CLOSED'))`,
+      AND EXISTS (SELECT 1 FROM listings l WHERE ${SHOWN})`,
     filters: [
       searchFilter(q, ['s.kitchen_name', 's.city', 's.description']),
       [deliverTo, (p) => `(NOT (SELECT same_pin_area_only FROM platform_settings) OR left(s.pincode, 3) = left(${p}, 3))`],

@@ -41,7 +41,7 @@ const calculateCommission = (foodTotalPaise, settings) =>
 async function checkOrderable(db, customerId, listingId, quantity) {
   const { rows } = await db.query(
     `SELECT l.price_paise, l.quantity_available, l.seller_id, s.pincode, l.offers_delivery, l.offers_pickup,
-            u.status = 'ACTIVE' AND (l.status = 'PUBLISHED' OR (l.status = 'BULK' AND EXISTS (
+            u.status = 'ACTIVE' AND l.approval = 'APPROVED' AND (l.status = 'PUBLISHED' OR (l.status = 'BULK' AND EXISTS (
               -- A kitchen's offer for a bulk request: only for the customer who asked.
               SELECT 1 FROM bulk_requests b WHERE b.offer_listing_id = l.id AND b.customer_id = $2 AND b.status = 'ACCEPTED'
             ))) AS is_public,
@@ -85,7 +85,7 @@ export async function quoteOrder(customerId, { listingId, quantity, fulfilment, 
 async function reserveStock(client, listingId, quantity) {
   const { rows } = await client.query(
     `UPDATE listings SET quantity_available = quantity_available - $2
-     WHERE id = $1 AND status IN ('PUBLISHED', 'BULK') AND quantity_available >= $2
+     WHERE id = $1 AND status IN ('PUBLISHED', 'BULK') AND approval = 'APPROVED' AND quantity_available >= $2
        AND order_deadline > clock_timestamp()
      RETURNING *`,
     [listingId, quantity],

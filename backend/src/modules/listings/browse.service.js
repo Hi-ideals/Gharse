@@ -1,7 +1,7 @@
 import { query } from '../../config/db.js';
 import { notFound } from '../../utils/errors.js';
 import { escapeLike } from '../../utils/list-query.js';
-import { LISTING_FROM, LISTING_SELECT, toPublicListing } from './listings.repository.js';
+import { IS_APPROVED, LISTING_FROM, LISTING_SELECT, toPublicListing } from './listings.repository.js';
 
 const ORDER_BY = {
   soonest: 'l.delivery_date, l.order_deadline',
@@ -16,6 +16,7 @@ export async function browseListings({ sort, page, pageSize, ...filters }) {
   const values = [];
   const where = [
     "l.status = 'PUBLISHED'",
+    IS_APPROVED,
     "u.status = 'ACTIVE'",
     'l.order_deadline > now()',
     'l.quantity_available > 0',
@@ -64,7 +65,7 @@ export async function browseListings({ sort, page, pageSize, ...filters }) {
 export async function getPublicListing(id) {
   const { rows } = await query(
     `${LISTING_SELECT} ${LISTING_FROM}
-     WHERE l.id = $1 AND l.status = 'PUBLISHED' AND u.status = 'ACTIVE'`,
+     WHERE l.id = $1 AND l.status = 'PUBLISHED' AND ${IS_APPROVED} AND u.status = 'ACTIVE'`,
     [id],
   );
   if (!rows[0]) throw notFound('This food is not available.');

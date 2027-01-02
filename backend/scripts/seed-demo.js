@@ -116,6 +116,8 @@ try {
     });
     await addImage(ids.seller, listing.id, await photo(dish));
     await publishListing(ids.seller, listing.id);
+    // Demo food is shown straight away, as if the admin had approved it.
+    await pool.query("UPDATE listings SET approval = 'APPROVED', reviewed_at = now() WHERE id = $1", [listing.id]);
     added += 1;
   }
 

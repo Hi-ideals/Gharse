@@ -11,6 +11,7 @@ import { formatPrice } from '../../utils/format.js';
 import { PushBanner } from '../../components/PushAlerts.jsx';
 
 const TASKS = [
+  ['foodToApprove', '🍽️', 'Food to approve', '/admin/food?status=WAITING'],
   ['sellersToApprove', '👩‍🍳', 'Sellers to approve', '/admin/users?show=SELLERS_TO_APPROVE'],
   ['partnersToApprove', '🛵', 'Delivery partners to approve', '/admin/partners?status=PENDING'],
   ['ordersWithoutPartner', '📣', 'Orders without a delivery partner', '/admin/orders?show=UNASSIGNED'],

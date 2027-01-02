@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { del, get, patch, pool, post, put, registerUser, resetDatabase } from './helpers.js';
+import { del, get, loginAdmin, patch, pool, post, put, registerUser, resetDatabase } from './helpers.js';
 import { code, newSeller, publish } from './factories.js';
 import { indiaDate } from '../src/utils/dates.js';
 
 let seller;
+let admin;
 before(async () => {
   await resetDatabase();
   seller = await newSeller();
+  admin = await loginAdmin();
 });
 after(() => pool.end());
 
@@ -76,6 +78,9 @@ test('selling it again tells everyone who asked, once, with a link to the new fo
   assert.deepEqual(await backNews(ravi), [], 'a draft is not news');
   await pool.query("INSERT INTO listing_images (listing_id, file_key, position) VALUES ($1, gen_random_uuid()::text, 0)", [copy.id]);
   assert.equal((await post(`/sellers/me/listings/${copy.id}/publish`, {}, seller.token)).status, 200);
+  // A changed copy waits for the admin, and nobody hears about food they cannot order yet.
+  assert.deepEqual(await backNews(ravi), [], 'not approved yet');
+  assert.equal((await post(`/admin/listings/${copy.id}/approve`, {}, admin.token)).status, 200);
 
   for (const person of [ravi, meena]) {
     const [news] = await backNews(person);
@@ -100,7 +105,8 @@ test('adding portions to sold-out food also brings the news', async () => {
   const more = await patch(`/sellers/me/listings/${jamun.id}`, { quantity: 15 }, seller.token);
   assert.equal(more.body.data.listing.isOrderable, true);
   const [news] = await backNews(ravi);
-  assert.deepEqual([news.listingId, news.title], [jamun.id, 'Gulab Jamun (6 pieces) is back 🎉']);
+  // The new name waits for the admin, so the news uses the approved name customers see.
+  assert.deepEqual([news.listingId, news.title], [jamun.id, 'Gulab Jamun is back 🎉']);
   assert.deepEqual((await pastFood()).filter((item) => item.id === jamun.id), []);
 });
 

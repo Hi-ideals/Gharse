@@ -2,17 +2,17 @@ import { query } from '../../config/db.js';
 import { conflict, notFound } from '../../utils/errors.js';
 import { formatDate } from '../../utils/format.js';
 import { notify } from '../notifications/notifications.service.js';
-import { LISTING_FROM, LISTING_SELECT, toOwnListing, toPublicListing } from './listings.repository.js';
+import { IS_APPROVED, LISTING_FROM, LISTING_SELECT, toOwnListing, toPublicListing } from './listings.repository.js';
 
 const RECENT_DAYS = 90;
 // Food a customer can ask for: once offered, now sold out or closed, from a seller still active.
-const ASKABLE = `l.status IN ('PUBLISHED', 'CLOSED') AND u.status = 'ACTIVE'
+const ASKABLE = `l.status IN ('PUBLISHED', 'CLOSED') AND ${IS_APPROVED} AND u.status = 'ACTIVE'
   AND NOT (l.status = 'PUBLISHED' AND l.order_deadline > now() AND l.quantity_available > 0)`;
 
 export async function requestFood(customerId, listingId) {
   const { rows } = await query(
     `SELECT l.seller_id, ${ASKABLE} AS askable ${LISTING_FROM}
-     WHERE l.id = $1 AND l.status IN ('PUBLISHED', 'CLOSED') AND u.status = 'ACTIVE'`,
+     WHERE l.id = $1 AND l.status IN ('PUBLISHED', 'CLOSED') AND ${IS_APPROVED} AND u.status = 'ACTIVE'`,
     [listingId],
   );
   if (!rows[0]) throw notFound('This food is not available.');
@@ -49,7 +49,8 @@ export async function listPastFood({ sellerId = null, deliverTo = null, foodType
          AND ($4::food_type IS NULL OR l.food_type = $4)
          AND NOT EXISTS (
            SELECT 1 FROM listings same WHERE same.seller_id = l.seller_id AND lower(same.title) = lower(l.title)
-             AND same.status = 'PUBLISHED' AND same.order_deadline > now() AND same.quantity_available > 0)
+             AND same.status = 'PUBLISHED' AND same.approval = 'APPROVED'
+             AND same.order_deadline > now() AND same.quantity_available > 0)
        ORDER BY l.seller_id, lower(l.title), l.created_at DESC
      ) latest ORDER BY created_at DESC LIMIT 24`,
     [sellerId, RECENT_DAYS, deliverTo, foodType],

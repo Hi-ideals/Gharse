@@ -12,6 +12,7 @@ import { Button, Card, Chip, Field, FoodMark, FormError } from '../../components
 import { useForm } from '../../hooks/useForm.js';
 import { usePreview } from '../../hooks/usePreview.js';
 import { addDays, dayFromNow, formatPrice, fromIndiaTime, toIndiaTime } from '../../utils/format.js';
+import { savedMessage } from '../../components/ListingPill.jsx';
 
 const MAX_PHOTOS = 5;
 
@@ -84,11 +85,11 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
       savedId.current = saved.id;
       saved = await savePhotos(saved, photos, (done, id) =>
         setPhotos((all) => all.map((photo) => (photo.key === done.key ? { ...photo, id } : photo))));
-      if (shouldPublish.current) await publishListing(saved.id);
+      if (shouldPublish.current) saved = await publishListing(saved.id);
+      showToast(savedMessage(saved, shouldPublish.current));
     } finally {
       refresh();
     }
-    showToast(shouldPublish.current ? 'Your food is on sale 🎉' : 'Saved ✅');
     navigate('/seller/food', { replace: true, viewTransition: true });
   });
 
@@ -170,7 +171,10 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
                 {!form.busy && <CircleCheck className="size-6" aria-hidden="true" />} Save changes
               </Button>
               <p className="hidden flex-1 items-center gap-2 pl-2 text-muted md:flex">
-                <Sparkles className="size-5 shrink-0 text-gold-500" aria-hidden="true" /> Customers see your changes at once.
+                <Sparkles className="size-5 shrink-0 text-gold-500" aria-hidden="true" />
+                {listing.approval === 'APPROVED'
+                  ? 'New photos, name, details or price go live after the admin checks them. Portions and times change at once.'
+                  : 'The admin checks your food before customers see it.'}
               </p>
             </>
           )
@@ -179,6 +183,9 @@ export function FoodForm({ listing = null, copy = null, copiedPhotos = [] }) {
               <Button {...submitAs(true)} busy={form.busy} className={`${SAVE} md:flex-1`}>
                 {!form.busy && <Rocket className="size-6" aria-hidden="true" />} Put on sale
               </Button>
+              {listing?.approval !== 'APPROVED' && (
+                <p className="px-2 text-center text-sm leading-snug text-muted md:hidden">The admin checks new food before customers see it.</p>
+              )}
               <Button {...submitAs(false)} variant="outline" disabled={form.busy} className="min-h-14 gap-2.5 text-xl md:flex-1">
                 <Save className="size-5" aria-hidden="true" /> {isNew ? 'Save for later' : 'Only save'}
               </Button>

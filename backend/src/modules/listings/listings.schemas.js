@@ -66,3 +66,20 @@ export const browseQuery = z.object({
 });
 
 export const soldOutQuery = z.object({ deliverTo: pincode.optional(), foodType: z.enum(FOOD_TYPES).optional() });
+
+// The seller's last change the admin saw. A later change means the admin must look again.
+const submittedAt = z.iso.datetime({ offset: true }).nullable().optional();
+
+/** The admin may correct the content and choose the photos (first is the cover) when approving. */
+export const approveFoodBody = createListingBody
+  .pick({ title: true, description: true, foodType: true, categoryId: true, pricePaise: true })
+  .partial()
+  .extend({
+    imageIds: z.array(id).min(1, 'Keep at least one photo.').max(5).optional(),
+    submittedAt,
+  });
+
+export const rejectFoodBody = z.object({
+  reason: z.string().trim().min(5, 'Tell the seller what to change.').max(500),
+  submittedAt,
+});

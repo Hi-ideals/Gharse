@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { allOf } from '../../api/paged.js';
 import { ownListingsQuery } from '../../api/seller.js';
 import { FoodPhoto } from '../../components/FoodCard.jsx';
-import { ListingPill } from '../../components/ListingPill.jsx';
+import { ChangesPill, ListingPill } from '../../components/ListingPill.jsx';
 import { LoadMore } from '../../components/LoadMore.jsx';
 import { Button, Chip, FoodMark, LoadError, Notice, Pill, Skeleton } from '../../components/ui.jsx';
 import { useTitle } from '../../hooks/useTitle.js';
@@ -44,6 +44,7 @@ export function SellerFoodPage() {
               <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
                 <span className="flex flex-wrap items-center gap-1.5">
                   <ListingPill listing={listing} />
+                  <ChangesPill listing={listing} />
                   {listing.wantCount > 0 && <Pill tone="done">🙋 {listing.wantCount} want it</Pill>}
                 </span>
                 <span className="font-display text-lg font-bold leading-none">{formatPrice(listing.pricePaise)}</span>

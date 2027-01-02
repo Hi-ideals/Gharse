@@ -62,16 +62,24 @@ async function published(seller, extra) {
   assert.equal((await upload(seller, listing.id, jpeg)).status, 201);
   const res = await post(`${BASE}/${listing.id}/publish`, {}, seller.token);
   assert.equal(res.status, 200, JSON.stringify(res.body));
+  return approve(listing.id);
+}
+/** The admin approves the food as the seller sent it. */
+async function approve(id) {
+  const res = await post(`/admin/listings/${id}/approve`, {}, admin.token);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
   return res.body.data.listing;
 }
 const filesOnDisk = () => readdir(join(uploadDir, 'listings')).catch(() => []);
 
 let jpeg;
 let seller;
+let admin;
 before(async () => {
   await resetDatabase();
   jpeg = await picture();
   seller = await newSeller();
+  admin = await loginAdmin();
 });
 after(() => pool.end());
 
@@ -138,6 +146,12 @@ test('a listing is published only with a photo and a future schedule', async () 
   await upload(seller, listing.id, jpeg);
   const res = await publish(listing.id);
   assert.equal(res.body.data.listing.status, 'PUBLISHED');
+  // Published food waits for the admin: customers cannot see or find it yet.
+  assert.equal(res.body.data.listing.approval, 'PENDING');
+  assert.equal(res.body.data.listing.isOrderable, false);
+  assert.equal((await get(`/listings/${listing.id}`)).status, 404);
+  assert.ok(!(await get('/listings')).body.data.listings.some((item) => item.id === listing.id));
+  await approve(listing.id);
   const seen = await get(`/listings/${listing.id}`);
   assert.equal(seen.body.data.listing.isOrderable, true);
   assert.equal(seen.body.data.listing.status, undefined);
@@ -153,6 +167,7 @@ test('a listing is published only with a photo and a future schedule', async () 
   });
   await upload(seller, today.id, jpeg);
   assert.equal((await publish(today.id)).body.data.listing.status, 'PUBLISHED');
+  await approve(today.id);
   const closed = await draft(seller, {
     preparationDate: inDays(0), deliveryDate: inDays(0), deliveryTime: '23:59', orderDeadline: new Date(Date.now() - 1000).toISOString(),
   });
@@ -211,10 +226,17 @@ test('photos can be reordered and removed, but not the last one of published foo
 
   const before = (await filesOnDisk()).length;
   const remove = (id) => del(`${BASE}/${listing.id}/images/${id}`, seller.token);
+  // The food is approved: taking away its approved photo waits for the admin, so customers still
+  // see it and the file stays. The new photo is not shown to customers yet.
   assert.equal((await remove(ids[0])).status, 200);
-  assert.equal((await filesOnDisk()).length, before - 2);
+  assert.equal((await filesOnDisk()).length, before);
   assert.equal((await remove(ids[1])).body.error.code, 'LAST_IMAGE');
-  assert.equal((await get(`/listings/${listing.id}`)).body.data.listing.images.length, 1);
+  const seen = (await get(`/listings/${listing.id}`)).body.data.listing.images.map((image) => image.id);
+  assert.deepEqual(seen, [ids[0]]);
+  // A photo the admin never saw is deleted at once.
+  const third = (await upload(seller, listing.id, jpeg)).body.data.listing.images.at(-1);
+  assert.equal((await remove(third.id)).status, 200);
+  assert.equal((await filesOnDisk()).length, before);
 });
 
 test('a seller cannot touch the food of another seller', async () => {

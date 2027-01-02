@@ -50,6 +50,8 @@ export const ownListingQuery = (id) => mine(['listing', id], `${ME}/listings/${p
 export const saveListing = (id, body) => onListing(id ? `/${id}` : '', { method: id ? 'PATCH' : 'POST', body });
 export const publishListing = (id) => onListing(`/${id}/publish`, { method: 'POST' });
 export const closeListing = (id) => onListing(`/${id}/close`, { method: 'POST' });
+/** Drops the changes to approved food that wait for the admin. */
+export const discardChanges = (id) => onListing(`/${id}/discard-changes`, { method: 'POST' });
 export const deleteListing = (id) => api(`${ME}/listings/${id}`, { method: 'DELETE' });
 
 const MAX_PHOTOS = 5;

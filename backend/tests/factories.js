@@ -37,7 +37,8 @@ export async function publish(seller, extra = {}) {
     orderDeadline: new Date(Date.now() + DAY).toISOString(), ...extra,
   }, seller.token);
   assert.equal(res.status, 201);
-  await pool.query("UPDATE listings SET status = 'PUBLISHED' WHERE id = $1", [res.body.data.listing.id]);
+  // Approved as well: the admin's check is covered by the approval tests.
+  await pool.query("UPDATE listings SET status = 'PUBLISHED', approval = 'APPROVED' WHERE id = $1", [res.body.data.listing.id]);
   return res.body.data.listing;
 }
 

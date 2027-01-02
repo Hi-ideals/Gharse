@@ -46,6 +46,8 @@ const schema = z.object({
   SMTP_USER: z.string().default(''),
   SMTP_PASSWORD: z.string().default(''),
   MAIL_FROM: z.string().default('Gharse <no-reply@localhost>'),
+  // Where the admin is emailed when food waits for approval. Several addresses may be split by commas.
+  ADMIN_EMAIL: z.string().default(''),
   // The address people open, for links in emails. Defaults to the first CLIENT_ORIGINS.
   APP_URL: z.string().default(''),
 }).superRefine((values, context) => {

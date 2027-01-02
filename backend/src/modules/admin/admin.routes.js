@@ -21,6 +21,8 @@ import { getDashboard, getReport } from './reports.service.js';
 import { getAnalytics } from '../analytics/analytics.service.js';
 import { getEarnings } from './earnings-report.service.js';
 import { adminReviewsRouter } from '../reviews/reviews.routes.js';
+import { approveFoodBody, rejectFoodBody } from '../listings/listings.schemas.js';
+import { approveFood, getFoodReview, rejectFood } from './food-review.service.js';
 
 export const adminRouter = Router();
 adminRouter.use(authenticate, requireRole('ADMIN'));
@@ -132,6 +134,17 @@ adminRouter.delete('/users/:id', validId, async (req, res) => {
 
 adminRouter.get('/listings', validate({ query: schemas.listListingsQuery }), async (req, res) => {
   res.json({ data: await people.listListings(req.valid.query) });
+});
+
+/** A seller's food with what waits for approval, and the admin's answer. */
+adminRouter.get('/listings/:id', validId, async (req, res) => {
+  res.json({ data: { listing: await getFoodReview(req.valid.params.id) } });
+});
+adminRouter.post('/listings/:id/approve', validate({ params: idParams, body: approveFoodBody }), async (req, res) => {
+  res.json({ data: { listing: await approveFood(req.valid.params.id, req.valid.body) } });
+});
+adminRouter.post('/listings/:id/reject', validate({ params: idParams, body: rejectFoodBody }), async (req, res) => {
+  res.json({ data: { listing: await rejectFood(req.valid.params.id, req.valid.body) } });
 });
 
 adminRouter.post(

@@ -17,7 +17,7 @@ export async function getDashboard() {
       (SELECT count(*) FROM seller_profiles) AS sellers,
       (SELECT count(*) FROM delivery_partners WHERE approval_status = 'APPROVED') AS partners,
       (SELECT count(*) FROM delivery_partners WHERE is_online) AS "partnersOnline",
-      (SELECT count(*) FROM listings WHERE status = 'PUBLISHED' AND order_deadline > now()
+      (SELECT count(*) FROM listings WHERE status = 'PUBLISHED' AND approval = 'APPROVED' AND order_deadline > now()
       ) AS "openListings",
       (SELECT count(*) FROM orders
        WHERE status IN ('PAID', 'PREPARING', 'READY', 'OUT_FOR_DELIVERY')) AS "activeOrders"`),
@@ -28,6 +28,7 @@ export async function getDashboard() {
   const { rows: attention } = await query(`SELECT
     (SELECT count(*) FROM delivery_partners WHERE approval_status = 'PENDING' AND submitted_at IS NOT NULL) AS "partnersToApprove",
     (SELECT count(*) FROM seller_applications WHERE approval_status = 'PENDING' AND submitted_at IS NOT NULL) AS "sellersToApprove",
+    (SELECT count(*) FROM listings WHERE status <> 'REMOVED' AND ((approval = 'PENDING' AND submitted_at IS NOT NULL) OR changes_status = 'PENDING')) AS "foodToApprove",
     (SELECT count(*) FROM deliveries WHERE status = 'OPEN') AS "ordersWithoutPartner",
     (SELECT count(*) FROM orders WHERE delivery_date < ${indiaDay('now()')}
        AND status IN ('PAID', 'PREPARING', 'READY', 'OUT_FOR_DELIVERY')) AS "overdueOrders",

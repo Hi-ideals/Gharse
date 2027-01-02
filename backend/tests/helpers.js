@@ -20,6 +20,8 @@ process.env.RAZORPAY_API_URL = process.env.TEST_RAZORPAY_URL ?? 'http://127.0.0.
 process.env.RAZORPAY_KEY_ID = 'rzp_test_fake';
 process.env.RAZORPAY_KEY_SECRET = 'fake-key-secret';
 process.env.RAZORPAY_WEBHOOK_SECRET = 'fake-webhook-secret';
+// Never the admin address in .env: tests email no real person.
+process.env.ADMIN_EMAIL = 'kitchen.admin@example.com, second.admin@example.com';
 export const uploadDir = mkdtempSync(join(tmpdir(), 'local-food-test-'));
 process.env.UPLOAD_DIR = uploadDir;
 export const privateDir = mkdtempSync(join(tmpdir(), 'local-food-private-'));

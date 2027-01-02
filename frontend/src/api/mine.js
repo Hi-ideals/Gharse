@@ -69,11 +69,15 @@ export function useRefreshMine() {
 }
 
 /** For a change made with one tap: refreshes the page and shows how it went. */
+/** `message` may also be a function of the result, for a message that depends on what happened. */
 export function useChange(change, message) {
   const refresh = useRefreshMine();
   return useMutation({
     mutationFn: change,
-    onSuccess: () => { if (message) showToast(message); },
+    onSuccess: (result) => {
+      const text = typeof message === 'function' ? message(result) : message;
+      if (text) showToast(text);
+    },
     onError: (error) => showToast(error.message),
     onSettled: refresh,
   });

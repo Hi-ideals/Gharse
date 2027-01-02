@@ -197,6 +197,7 @@ const router = createBrowserRouter([
               { path: 'users', lazy: page(adminPeople, 'UsersPage') },
               { path: 'users/:id', handle: full, lazy: page(adminPeople, 'UserPage') },
               { path: 'food', lazy: page(() => import('./pages/admin/FoodPage.jsx'), 'AdminFoodPage') },
+              { path: 'food/:id', handle: full, lazy: page(() => import('./pages/admin/FoodReviewPage.jsx'), 'FoodReviewPage') },
               { path: 'payouts', lazy: page(adminMoney, 'PayoutsPage') },
               { path: 'payments', lazy: page(adminMoney, 'PaymentsPage') },
               { path: 'refunds', lazy: page(adminMoney, 'RefundsPage') },

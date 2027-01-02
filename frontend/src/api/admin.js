@@ -35,6 +35,11 @@ export const reviewSeller = (id, body) => patch(`/sellers/${id}/review`, body);
 export const partnerApplicationQuery = (id) =>
   admin(['partner-application', id], `/delivery-partners/${part(id)}/application`, (data) => data.application);
 
+/** A seller's food with what waits for approval: their version, what customers see, and every photo. */
+export const foodReviewQuery = (id) => admin(['food', id], `/listings/${part(id)}`, (data) => data.listing);
+/** `body` may correct the content and choose the photos (`imageIds`, cover first). */
+export const approveFood = (id, body) => post(`/listings/${id}/approve`, body);
+export const rejectFood = (id, body) => post(`/listings/${id}/reject`, body);
 export const removeFood = (id, reason) => post(`/listings/${id}/remove`, { reason });
 export const restoreFood = (id) => post(`/listings/${id}/restore`);
 /** Takes down a rude or false customer review. */
