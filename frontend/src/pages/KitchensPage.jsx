@@ -11,6 +11,7 @@ import { Button, LoadError, Notice, Pill, Skeleton } from '../components/ui.jsx'
 import { useFilters } from '../hooks/useFilters.js';
 import { useTitle } from '../hooks/useTitle.js';
 import { TabPage } from '../layouts/Page.jsx';
+import { PlatePicture } from '../components/PlatePicture.jsx';
 
 export function KitchensPage() {
   useTitle('Kitchens');
@@ -45,7 +46,7 @@ function KitchenCard({ kitchen }) {
     <Link to={`/kitchen/${kitchen.id}`} viewTransition className="tap flex items-center gap-4 rounded-3xl bg-white p-3 shadow-card md:p-4">
       {kitchen.coverUrl
         ? <img src={kitchen.coverUrl} alt="" loading="lazy" className="size-22 shrink-0 rounded-2xl bg-wood-100 object-cover" />
-        : <span className="grid size-22 shrink-0 place-items-center rounded-2xl bg-gold-100 text-4xl" aria-hidden="true">🧑‍🍳</span>}
+        : <span className="grid size-22 shrink-0 place-items-center rounded-2xl bg-wood-100" aria-hidden="true"><PlatePicture className="w-[72%]" /></span>}
       <div className="min-w-0 flex-1">
         <h2 className="truncate text-xl leading-tight">{kitchen.kitchenName}</h2>
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">{kitchen.city}<RatingBadge rating={kitchen.rating} /></p>

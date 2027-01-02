@@ -5,6 +5,7 @@ import { useIsMobile } from '../hooks/device.js';
 import { useTilt } from '../hooks/useTilt.js';
 import { formatDayTime, formatPrice } from '../utils/format.js';
 import { Countdown } from './Countdown.jsx';
+import { PlatePicture } from './PlatePicture.jsx';
 import { Reveal } from './Reveal.jsx';
 import { RatingBadge } from './Stars.jsx';
 import { FoodMark, Skeleton } from './ui.jsx';
@@ -12,7 +13,11 @@ import { FoodMark, Skeleton } from './ui.jsx';
 export function FoodPhoto({ image, size = 'thumb', alt = '', className = '', ...props }) {
   const [broken, setBroken] = useState(false);
   if (!image || broken) {
-    return <div className={`grid place-items-center bg-wood-100 text-5xl ${className}`} aria-hidden="true">🍲</div>;
+    return (
+      <div className={`grid place-items-center bg-wood-100 ${className}`} aria-hidden="true">
+        <PlatePicture className="w-[72%] max-w-44" />
+      </div>
+    );
   }
   return (
     <img src={size === 'full' ? image.url : image.thumbUrl} alt={alt} loading="lazy" decoding="async" onError={() => setBroken(true)}
